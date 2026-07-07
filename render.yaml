@@ -4,5 +4,5 @@ services:
     runtime: docker
     plan: free
     rootDir: fintwin-backend/fintwin-backend
-    dockerfilePath: fintwin-backend/fintwin-backend/Dockerfile
-    dockerContext: fintwin-backend/fintwin-backend
+    dockerfilePath: Dockerfile
+    dockerContext: .
