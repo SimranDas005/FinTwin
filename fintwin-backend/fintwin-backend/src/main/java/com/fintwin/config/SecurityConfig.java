@@ -70,6 +70,7 @@ public class SecurityConfig {
                 // Public endpoints
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/actuator/health").permitAll()
+                .requestMatchers("/api/health").permitAll()
                 // All other endpoints require authentication
                 .anyRequest().authenticated()
             );

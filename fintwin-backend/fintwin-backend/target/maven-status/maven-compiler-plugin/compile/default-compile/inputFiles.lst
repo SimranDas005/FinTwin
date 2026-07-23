@@ -1,36 +1,37 @@
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\dto\RegisterRequest.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\service\DashboardService.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\dto\SubscriptionDTO.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\dto\TransactionDTO.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\repository\AnalyticsResultRepository.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\util\TransactionCategorizationUtil.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\service\AuthService.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\security\JwtUtils.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\service\AnalyticsService.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\dto\ApiResponse.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\dto\AuthResponse.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\service\FinancialReportService.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\security\UserDetailsServiceImpl.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\controller\AuthController.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\repository\SubscriptionRepository.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\dto\DashboardOverviewDTO.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\config\SecurityConfig.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\service\EmailService.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\service\TransactionService.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\model\Transaction.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\controller\TransactionController.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\FinTwinApplication.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\model\Subscription.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\controller\EmailController.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\security\JwtAuthFilter.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\controller\AnalyticsController.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\model\User.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\dto\LoginRequest.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\repository\UserRepository.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\service\SubscriptionService.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\dto\UploadResponse.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\model\AnalyticsResult.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\controller\DashboardController.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\config\GlobalExceptionHandler.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\security\JwtAuthEntryPoint.java
-C:\Users\Himanshu Bagga\Documents\FINTWIN\fintwin-backend\fintwin-backend\src\main\java\com\fintwin\repository\TransactionRepository.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/controller/EmailController.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/controller/HealthController.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/controller/DashboardController.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/service/AuthService.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/service/EmailService.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/controller/AnalyticsController.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/dto/TransactionDTO.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/service/DashboardService.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/security/UserDetailsServiceImpl.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/util/TransactionCategorizationUtil.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/model/User.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/repository/TransactionRepository.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/security/JwtUtils.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/service/FinancialReportService.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/config/SecurityConfig.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/service/TransactionService.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/repository/AnalyticsResultRepository.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/dto/UploadResponse.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/dto/ApiResponse.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/repository/UserRepository.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/security/JwtAuthEntryPoint.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/controller/TransactionController.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/dto/DashboardOverviewDTO.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/model/Subscription.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/service/SubscriptionService.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/dto/LoginRequest.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/config/GlobalExceptionHandler.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/model/AnalyticsResult.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/model/Transaction.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/dto/RegisterRequest.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/service/AnalyticsService.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/FinTwinApplication.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/dto/AuthResponse.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/repository/SubscriptionRepository.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/security/JwtAuthFilter.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/dto/SubscriptionDTO.java
+/Users/simrandas/dev/FinTwin/fintwin-backend/fintwin-backend/src/main/java/com/fintwin/controller/AuthController.java
