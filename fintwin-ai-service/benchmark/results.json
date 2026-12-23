@@ -1,0 +1,2122 @@
+{
+  "summary": {
+    "generated_at_utc": "2026-12-23T23:25:22Z",
+    "service": "fintwin-ai-service",
+    "mode": "local-tool-calling",
+    "python_version": "3.13.9",
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "transaction_count": 30,
+    "question_count": 95,
+    "attempts": 3,
+    "warmup_requests": 5,
+    "total_measured_requests": 285,
+    "passed": 95,
+    "failed": 0,
+    "unhandled_count": 0,
+    "accuracy": 1.0,
+    "facts_total": 407,
+    "facts_matched": 407,
+    "fact_accuracy": 1.0,
+    "by_category": {
+      "summary": {
+        "passed": 13,
+        "total": 13
+      },
+      "categories": {
+        "passed": 19,
+        "total": 19
+      },
+      "merchant_lookup": {
+        "passed": 27,
+        "total": 27
+      },
+      "subscriptions": {
+        "passed": 14,
+        "total": 14
+      },
+      "date_filter": {
+        "passed": 8,
+        "total": 8
+      },
+      "amount_filter": {
+        "passed": 5,
+        "total": 5
+      },
+      "top_transactions": {
+        "passed": 3,
+        "total": 3
+      },
+      "full_analysis": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "client_latency": {
+      "count": 285,
+      "mean_ms": 0.501,
+      "median_ms": 0.49,
+      "p95_ms": 0.608,
+      "p99_ms": 0.728,
+      "max_ms": 0.74,
+      "min_ms": 0.43
+    },
+    "server_latency": {
+      "count": 285,
+      "mean_ms": 0.299,
+      "median_ms": 0.293,
+      "p95_ms": 0.362,
+      "p99_ms": 0.483,
+      "max_ms": 0.507,
+      "min_ms": 0.242
+    },
+    "cost_usd_total": 0.0,
+    "cost_usd_per_question": 0.0,
+    "cost_usd_per_request_all_passes": 0.0,
+    "input_tokens_total": 0,
+    "output_tokens_total": 0,
+    "total_tokens": 0,
+    "external_api_calls": 0,
+    "cost_basis": "local deterministic tool-calling; no paid LLM or embedding calls",
+    "failures": []
+  },
+  "questions": [
+    {
+      "id": "Q001",
+      "category": "summary",
+      "question": "What is my total income?",
+      "expected_answer": "Total income is ₹49,700 across 3 income transactions.",
+      "must_include": [
+        "₹49,700",
+        "3 income transactions"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.493,
+      "server_latency_ms": 0.259,
+      "tools": [
+        "get_summary"
+      ],
+      "answer": "Your total income is ₹49,700 across 3 income transactions."
+    },
+    {
+      "id": "Q002",
+      "category": "summary",
+      "question": "What are my total expenses?",
+      "expected_answer": "Total expenses are ₹39,060 across 27 expense transactions.",
+      "must_include": [
+        "₹39,060",
+        "27 expense transactions"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.51,
+      "server_latency_ms": 0.26,
+      "tools": [
+        "get_summary"
+      ],
+      "answer": "Your total expenses are ₹39,060 across 27 expense transactions."
+    },
+    {
+      "id": "Q003",
+      "category": "summary",
+      "question": "What are my net savings?",
+      "expected_answer": "Net savings are ₹10,640.",
+      "must_include": [
+        "₹10,640"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.477,
+      "server_latency_ms": 0.287,
+      "tools": [
+        "get_summary"
+      ],
+      "answer": "Your net savings are ₹10,640."
+    },
+    {
+      "id": "Q004",
+      "category": "summary",
+      "question": "What is my savings ratio?",
+      "expected_answer": "Savings ratio is 21% of income.",
+      "must_include": [
+        "21%",
+        "savings ratio"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.49,
+      "server_latency_ms": 0.286,
+      "tools": [
+        "get_summary"
+      ],
+      "answer": "Your savings ratio is 21% of income."
+    },
+    {
+      "id": "Q005",
+      "category": "summary",
+      "question": "How many transactions do I have?",
+      "expected_answer": "There are 30 stored transactions.",
+      "must_include": [
+        "30 stored transactions"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.529,
+      "server_latency_ms": 0.335,
+      "tools": [
+        "get_summary"
+      ],
+      "answer": "You have 30 stored transactions in total."
+    },
+    {
+      "id": "Q006",
+      "category": "summary",
+      "question": "How many income transactions do I have?",
+      "expected_answer": "There are 3 income transactions.",
+      "must_include": [
+        "3 income transactions"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.5,
+      "server_latency_ms": 0.305,
+      "tools": [
+        "get_summary"
+      ],
+      "answer": "You have 3 income transactions."
+    },
+    {
+      "id": "Q007",
+      "category": "summary",
+      "question": "How many expense transactions do I have?",
+      "expected_answer": "There are 27 expense transactions.",
+      "must_include": [
+        "27 expense transactions"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.525,
+      "server_latency_ms": 0.288,
+      "tools": [
+        "get_summary"
+      ],
+      "answer": "You have 27 expense transactions."
+    },
+    {
+      "id": "Q008",
+      "category": "summary",
+      "question": "What is my average expense?",
+      "expected_answer": "Average expense is ₹1,447 across 27 expense transactions.",
+      "must_include": [
+        "₹1,447",
+        "27 expense transactions"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.507,
+      "server_latency_ms": 0.296,
+      "tools": [
+        "get_summary"
+      ],
+      "answer": "Your average expense is ₹1,447 across 27 expense transactions."
+    },
+    {
+      "id": "Q009",
+      "category": "summary",
+      "question": "What is my average income?",
+      "expected_answer": "Average income is ₹16,567 across 3 income transactions.",
+      "must_include": [
+        "₹16,567",
+        "3 income transactions"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.488,
+      "server_latency_ms": 0.29,
+      "tools": [
+        "get_summary"
+      ],
+      "answer": "Your average income is ₹16,567 across 3 income transactions."
+    },
+    {
+      "id": "Q010",
+      "category": "summary",
+      "question": "What was my largest expense?",
+      "expected_answer": "Largest expense is ₹12,000 for Monthly rent on 2026-11-30.",
+      "must_include": [
+        "₹12,000",
+        "Monthly rent",
+        "2026-11-30"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.483,
+      "server_latency_ms": 0.29,
+      "tools": [
+        "get_summary"
+      ],
+      "answer": "Your largest expense is ₹12,000 for 'Monthly rent' on 2026-11-30 (Rent)."
+    },
+    {
+      "id": "Q011",
+      "category": "summary",
+      "question": "What was my largest income?",
+      "expected_answer": "Largest income is ₹42,000 from Monthly salary on 2026-11-01.",
+      "must_include": [
+        "₹42,000",
+        "Monthly salary",
+        "2026-11-01"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.48,
+      "server_latency_ms": 0.291,
+      "tools": [
+        "get_summary"
+      ],
+      "answer": "Your largest income is ₹42,000 from 'Monthly salary' on 2026-11-01."
+    },
+    {
+      "id": "Q012",
+      "category": "summary",
+      "question": "What are my total income and total expenses?",
+      "expected_answer": "Total income is ₹49,700 and total expenses are ₹39,060.",
+      "must_include": [
+        "₹49,700",
+        "₹39,060",
+        "3 income transactions",
+        "27 expense transactions"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.476,
+      "server_latency_ms": 0.273,
+      "tools": [
+        "get_summary"
+      ],
+      "answer": "Your total income is ₹49,700 across 3 income transactions. Your total expenses are ₹39,060 across 27 expense transactions."
+    },
+    {
+      "id": "Q013",
+      "category": "summary",
+      "question": "How much did I spend in total?",
+      "expected_answer": "Total spending is ₹39,060 across 27 expense transactions.",
+      "must_include": [
+        "₹39,060",
+        "27 expense transactions"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.506,
+      "server_latency_ms": 0.292,
+      "tools": [
+        "get_summary"
+      ],
+      "answer": "Your total expenses are ₹39,060 across 27 expense transactions."
+    },
+    {
+      "id": "Q014",
+      "category": "categories",
+      "question": "How much did I spend on groceries?",
+      "expected_answer": "Groceries spending is ₹5,865 across 3 transactions (15% of total expenses).",
+      "must_include": [
+        "₹5,865",
+        "Groceries",
+        "3 transactions",
+        "15% of total expenses"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.485,
+      "server_latency_ms": 0.278,
+      "tools": [
+        "spending_by_category"
+      ],
+      "answer": "You spent ₹5,865 on Groceries across 3 transactions (15% of total expenses)."
+    },
+    {
+      "id": "Q015",
+      "category": "categories",
+      "question": "How much did I spend on Food & Dining?",
+      "expected_answer": "Food & Dining spending is ₹3,220 across 5 transactions (8% of total expenses).",
+      "must_include": [
+        "₹3,220",
+        "Food & Dining",
+        "5 transactions",
+        "8% of total expenses"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.478,
+      "server_latency_ms": 0.289,
+      "tools": [
+        "spending_by_category"
+      ],
+      "answer": "You spent ₹3,220 on Food & Dining across 5 transactions (8% of total expenses)."
+    },
+    {
+      "id": "Q016",
+      "category": "categories",
+      "question": "How much did I spend on shopping?",
+      "expected_answer": "Shopping spending is ₹5,499 across 2 transactions (14% of total expenses).",
+      "must_include": [
+        "₹5,499",
+        "Shopping",
+        "2 transactions",
+        "14% of total expenses"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.476,
+      "server_latency_ms": 0.282,
+      "tools": [
+        "spending_by_category"
+      ],
+      "answer": "You spent ₹5,499 on Shopping across 2 transactions (14% of total expenses)."
+    },
+    {
+      "id": "Q017",
+      "category": "categories",
+      "question": "How much did I spend on transport?",
+      "expected_answer": "Transport spending is ₹2,855 across 4 transactions (7% of total expenses).",
+      "must_include": [
+        "₹2,855",
+        "Transport",
+        "4 transactions",
+        "7% of total expenses"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.477,
+      "server_latency_ms": 0.29,
+      "tools": [
+        "spending_by_category"
+      ],
+      "answer": "You spent ₹2,855 on Transport across 4 transactions (7% of total expenses)."
+    },
+    {
+      "id": "Q018",
+      "category": "categories",
+      "question": "How much did I spend on rent?",
+      "expected_answer": "Rent spending is ₹12,000 across 1 transaction (31% of total expenses).",
+      "must_include": [
+        "₹12,000",
+        "Rent",
+        "1 transaction",
+        "31% of total expenses"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.468,
+      "server_latency_ms": 0.283,
+      "tools": [
+        "spending_by_category"
+      ],
+      "answer": "You spent ₹12,000 on Rent across 1 transaction (31% of total expenses)."
+    },
+    {
+      "id": "Q019",
+      "category": "categories",
+      "question": "How much did I spend on utilities?",
+      "expected_answer": "Utilities spending is ₹2,429 across 3 transactions (6% of total expenses).",
+      "must_include": [
+        "₹2,429",
+        "Utilities",
+        "3 transactions",
+        "6% of total expenses"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.475,
+      "server_latency_ms": 0.258,
+      "tools": [
+        "spending_by_category"
+      ],
+      "answer": "You spent ₹2,429 on Utilities across 3 transactions (6% of total expenses)."
+    },
+    {
+      "id": "Q020",
+      "category": "categories",
+      "question": "How much did I spend on healthcare?",
+      "expected_answer": "Healthcare spending is ₹705 across 2 transactions (2% of total expenses).",
+      "must_include": [
+        "₹705",
+        "Healthcare",
+        "2 transactions",
+        "2% of total expenses"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.517,
+      "server_latency_ms": 0.304,
+      "tools": [
+        "spending_by_category"
+      ],
+      "answer": "You spent ₹705 on Healthcare across 2 transactions (2% of total expenses)."
+    },
+    {
+      "id": "Q021",
+      "category": "categories",
+      "question": "How much did I spend on entertainment?",
+      "expected_answer": "Entertainment spending is ₹2,100 across 2 transactions (5% of total expenses).",
+      "must_include": [
+        "₹2,100",
+        "Entertainment",
+        "2 transactions",
+        "5% of total expenses"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.477,
+      "server_latency_ms": 0.27,
+      "tools": [
+        "spending_by_category"
+      ],
+      "answer": "You spent ₹2,100 on Entertainment across 2 transactions (5% of total expenses)."
+    },
+    {
+      "id": "Q022",
+      "category": "categories",
+      "question": "How much did I spend on education?",
+      "expected_answer": "Education spending is ₹2,389 across 2 transactions (6% of total expenses).",
+      "must_include": [
+        "₹2,389",
+        "Education",
+        "2 transactions",
+        "6% of total expenses"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.489,
+      "server_latency_ms": 0.267,
+      "tools": [
+        "spending_by_category"
+      ],
+      "answer": "You spent ₹2,389 on Education across 2 transactions (6% of total expenses)."
+    },
+    {
+      "id": "Q023",
+      "category": "categories",
+      "question": "How much did I spend on fitness?",
+      "expected_answer": "Fitness spending is ₹1,200 across 1 transaction (3% of total expenses).",
+      "must_include": [
+        "₹1,200",
+        "Fitness",
+        "1 transaction",
+        "3% of total expenses"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.482,
+      "server_latency_ms": 0.292,
+      "tools": [
+        "spending_by_category"
+      ],
+      "answer": "You spent ₹1,200 on Fitness across 1 transaction (3% of total expenses)."
+    },
+    {
+      "id": "Q024",
+      "category": "categories",
+      "question": "What percentage of my expenses are subscriptions?",
+      "expected_answer": "Subscriptions are 2% of total expenses: ₹798/month across 2 subscriptions.",
+      "must_include": [
+        "2% of total expenses",
+        "₹798/month",
+        "Netflix",
+        "YouTube Premium",
+        "₹0/month"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.512,
+      "server_latency_ms": 0.319,
+      "tools": [
+        "get_subscriptions"
+      ],
+      "answer": "Total subscription spending is ₹798/month across 2 active subscriptions: Netflix ₹649/month (1 occurrence), YouTube Premium ₹149/month (1 occurrence). Confirmed subscription waste is ₹0/month (based on duplicate or extra same-month subscription charges). Subscriptions are 2% of total expenses. Recurring subscriptions are not automatically waste; confirmed waste only counts duplicate/extra same-month charges in the stored transactions."
+    },
+    {
+      "id": "Q025",
+      "category": "categories",
+      "question": "What is my highest spending category?",
+      "expected_answer": "The highest spending category is RENT at ₹12,000 (31% of ₹39,060).",
+      "must_include": [
+        "Rent",
+        "₹12,000",
+        "31%",
+        "₹39,060"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.609,
+      "server_latency_ms": 0.351,
+      "tools": [
+        "get_highest_spending_category"
+      ],
+      "answer": "Your highest spending category is Rent at ₹12,000, which is 31% of total expenses (₹39,060)."
+    },
+    {
+      "id": "Q026",
+      "category": "categories",
+      "question": "Give me my category-wise spending breakdown.",
+      "expected_answer": "Category breakdown lists every expense category with amount and share, totaling ₹39,060.",
+      "must_include": [
+        "Groceries ₹5,865 (15%)",
+        "Food & Dining ₹3,220 (8%)",
+        "Shopping ₹5,499 (14%)",
+        "Transport ₹2,855 (7%)",
+        "Total expenses are ₹39,060"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.606,
+      "server_latency_ms": 0.311,
+      "tools": [
+        "category_breakdown"
+      ],
+      "answer": "Expense breakdown across 11 categories: Rent ₹12,000 (31%), Groceries ₹5,865 (15%), Shopping ₹5,499 (14%), Food & Dining ₹3,220 (8%), Transport ₹2,855 (7%), Utilities ₹2,429 (6%), Education ₹2,389 (6%), Entertainment ₹2,100 (5%), Fitness ₹1,200 (3%), Subscriptions ₹798 (2%), Healthcare ₹705 (2%). Total expenses are ₹39,060."
+    },
+    {
+      "id": "Q027",
+      "category": "categories",
+      "question": "What percentage of my total expenses was rent?",
+      "expected_answer": "Rent was ₹12,000 (31% of total expenses) across 1 transaction.",
+      "must_include": [
+        "₹12,000",
+        "Rent",
+        "31%",
+        "1 transaction"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.553,
+      "server_latency_ms": 0.312,
+      "tools": [
+        "spending_by_category"
+      ],
+      "answer": "You spent ₹12,000 on Rent across 1 transaction (31% of total expenses)."
+    },
+    {
+      "id": "Q028",
+      "category": "categories",
+      "question": "What share of total expenses was food & dining?",
+      "expected_answer": "Food & Dining was ₹3,220 (8% of total expenses) across 5 transactions.",
+      "must_include": [
+        "₹3,220",
+        "Food & Dining",
+        "8%",
+        "5 transactions"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.528,
+      "server_latency_ms": 0.31,
+      "tools": [
+        "spending_by_category"
+      ],
+      "answer": "You spent ₹3,220 on Food & Dining across 5 transactions (8% of total expenses)."
+    },
+    {
+      "id": "Q029",
+      "category": "categories",
+      "question": "Which category did I spend the most on, and how much?",
+      "expected_answer": "I spent the most on RENT: ₹12,000 (31% of total expenses).",
+      "must_include": [
+        "Rent",
+        "₹12,000",
+        "31%",
+        "₹39,060"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.546,
+      "server_latency_ms": 0.343,
+      "tools": [
+        "get_highest_spending_category"
+      ],
+      "answer": "Your highest spending category is Rent at ₹12,000, which is 31% of total expenses (₹39,060)."
+    },
+    {
+      "id": "Q030",
+      "category": "categories",
+      "question": "How many grocery transactions did I have?",
+      "expected_answer": "There were 3 Groceries transactions totaling ₹5,865 (15%).",
+      "must_include": [
+        "3 Groceries transactions",
+        "₹5,865",
+        "15%"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.519,
+      "server_latency_ms": 0.285,
+      "tools": [
+        "spending_by_category"
+      ],
+      "answer": "You had 3 Groceries transactions totaling ₹5,865 (15% of total expenses)."
+    },
+    {
+      "id": "Q031",
+      "category": "categories",
+      "question": "How many food and dining transactions did I have?",
+      "expected_answer": "There were 5 Food & Dining transactions totaling ₹3,220 (8%).",
+      "must_include": [
+        "5 Food & Dining transactions",
+        "₹3,220",
+        "8%"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.555,
+      "server_latency_ms": 0.312,
+      "tools": [
+        "spending_by_category"
+      ],
+      "answer": "You had 5 Food & Dining transactions totaling ₹3,220 (8% of total expenses)."
+    },
+    {
+      "id": "Q032",
+      "category": "categories",
+      "question": "How many transactions were for rent?",
+      "expected_answer": "There was 1 Rent transaction totaling ₹12,000 (31%).",
+      "must_include": [
+        "1 Rent transaction",
+        "₹12,000",
+        "31%"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.518,
+      "server_latency_ms": 0.299,
+      "tools": [
+        "spending_by_category"
+      ],
+      "answer": "You had 1 Rent transaction totaling ₹12,000 (31% of total expenses)."
+    },
+    {
+      "id": "Q033",
+      "category": "merchant_lookup",
+      "question": "How much did I spend at BigBasket?",
+      "expected_answer": "Spent ₹1,850 across 1 transaction matching bigbasket (BigBasket groceries 2026-11-02).",
+      "must_include": [
+        "₹1,850",
+        "1 transaction",
+        "BigBasket groceries",
+        "2026-11-02"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.689,
+      "server_latency_ms": 0.48,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹1,850 across 1 transaction matching bigbasket (average ₹1,850). Details: 2026-11-02 BigBasket groceries ₹1,850."
+    },
+    {
+      "id": "Q034",
+      "category": "merchant_lookup",
+      "question": "How much did I spend at D-Mart?",
+      "expected_answer": "Spent ₹2,340 across 1 transaction matching d-mart (D-Mart groceries 2026-11-12).",
+      "must_include": [
+        "₹2,340",
+        "1 transaction",
+        "D-Mart groceries",
+        "2026-11-12"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.505,
+      "server_latency_ms": 0.306,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹2,340 across 1 transaction matching d-mart (average ₹2,340). Details: 2026-11-12 D-Mart groceries ₹2,340."
+    },
+    {
+      "id": "Q035",
+      "category": "merchant_lookup",
+      "question": "How much did I spend at the grocery store?",
+      "expected_answer": "Spent ₹1,675 across 1 transaction matching grocery store (Grocery store 2026-11-23).",
+      "must_include": [
+        "₹1,675",
+        "1 transaction",
+        "Grocery store",
+        "2026-11-23"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.463,
+      "server_latency_ms": 0.245,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹1,675 across 1 transaction matching grocery store (average ₹1,675). Details: 2026-11-23 Grocery store ₹1,675."
+    },
+    {
+      "id": "Q036",
+      "category": "merchant_lookup",
+      "question": "How much was the Uber ride?",
+      "expected_answer": "Spent ₹245 across 1 transaction matching uber (Uber ride 2026-11-03).",
+      "must_include": [
+        "₹245",
+        "1 transaction",
+        "Uber ride",
+        "2026-11-03"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.522,
+      "server_latency_ms": 0.309,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹245 across 1 transaction matching uber (average ₹245). Details: 2026-11-03 Uber ride ₹245."
+    },
+    {
+      "id": "Q037",
+      "category": "merchant_lookup",
+      "question": "How much was the cab ride?",
+      "expected_answer": "Spent ₹310 across 1 transaction matching cab ride (Cab ride 2026-11-27).",
+      "must_include": [
+        "₹310",
+        "1 transaction",
+        "Cab ride",
+        "2026-11-27"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.504,
+      "server_latency_ms": 0.294,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹310 across 1 transaction matching cab (average ₹310). Details: 2026-11-27 Cab ride ₹310."
+    },
+    {
+      "id": "Q038",
+      "category": "merchant_lookup",
+      "question": "How much did I spend on the metro recharge?",
+      "expected_answer": "Spent ₹500 across 1 transaction matching metro recharge (Metro recharge 2026-11-10).",
+      "must_include": [
+        "₹500",
+        "1 transaction",
+        "Metro recharge",
+        "2026-11-10"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.526,
+      "server_latency_ms": 0.309,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹500 across 1 transaction matching metro (average ₹500). Details: 2026-11-10 Metro recharge ₹500."
+    },
+    {
+      "id": "Q039",
+      "category": "merchant_lookup",
+      "question": "How much did I spend on fuel?",
+      "expected_answer": "Spent ₹1,800 across 1 transaction matching fuel (Fuel 2026-11-17).",
+      "must_include": [
+        "₹1,800",
+        "1 transaction",
+        "Fuel",
+        "2026-11-17"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.531,
+      "server_latency_ms": 0.298,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹1,800 across 1 transaction matching fuel (average ₹1,800). Details: 2026-11-17 Fuel ₹1,800."
+    },
+    {
+      "id": "Q040",
+      "category": "merchant_lookup",
+      "question": "How much was the Cafe Coffee Day order?",
+      "expected_answer": "Spent ₹380 across 1 transaction matching cafe coffee day (Cafe Coffee Day 2026-11-05).",
+      "must_include": [
+        "₹380",
+        "1 transaction",
+        "Cafe Coffee Day",
+        "2026-11-05"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.495,
+      "server_latency_ms": 0.288,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹380 across 1 transaction matching cafe coffee day (average ₹380). Details: 2026-11-05 Cafe Coffee Day ₹380."
+    },
+    {
+      "id": "Q041",
+      "category": "merchant_lookup",
+      "question": "How much was the electricity bill?",
+      "expected_answer": "Spent ₹1,450 across 1 transaction matching electricity (Electricity bill 2026-11-06).",
+      "must_include": [
+        "₹1,450",
+        "1 transaction",
+        "Electricity bill",
+        "2026-11-06"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.48,
+      "server_latency_ms": 0.279,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹1,450 across 1 transaction matching electricity (average ₹1,450). Details: 2026-11-06 Electricity bill ₹1,450."
+    },
+    {
+      "id": "Q042",
+      "category": "merchant_lookup",
+      "question": "How much was the mobile phone bill?",
+      "expected_answer": "Spent ₹599 across 1 transaction matching mobile phone bill (Mobile phone bill 2026-11-15).",
+      "must_include": [
+        "₹599",
+        "1 transaction",
+        "Mobile phone bill",
+        "2026-11-15"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.488,
+      "server_latency_ms": 0.28,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹599 across 1 transaction matching mobile phone (average ₹599). Details: 2026-11-15 Mobile phone bill ₹599."
+    },
+    {
+      "id": "Q043",
+      "category": "merchant_lookup",
+      "question": "How much was the water bill?",
+      "expected_answer": "Spent ₹380 across 1 transaction matching water bill (Water bill 2026-11-21).",
+      "must_include": [
+        "₹380",
+        "1 transaction",
+        "Water bill",
+        "2026-11-21"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.492,
+      "server_latency_ms": 0.292,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹380 across 1 transaction matching water bill (average ₹380). Details: 2026-11-21 Water bill ₹380."
+    },
+    {
+      "id": "Q044",
+      "category": "merchant_lookup",
+      "question": "How much was the Amazon order?",
+      "expected_answer": "Spent ₹2,299 across 1 transaction matching amazon order (Amazon order - headphones 2026-11-07).",
+      "must_include": [
+        "₹2,299",
+        "1 transaction",
+        "Amazon order - headphones",
+        "2026-11-07"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.482,
+      "server_latency_ms": 0.285,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹2,299 across 1 transaction matching amazon (average ₹2,299). Details: 2026-11-07 Amazon order - headphones ₹2,299."
+    },
+    {
+      "id": "Q045",
+      "category": "merchant_lookup",
+      "question": "How much did I spend on Swiggy?",
+      "expected_answer": "Spent ₹520 across 1 transaction matching swiggy (Swiggy order 2026-11-08).",
+      "must_include": [
+        "₹520",
+        "1 transaction",
+        "Swiggy order",
+        "2026-11-08"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.507,
+      "server_latency_ms": 0.306,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹520 across 1 transaction matching swiggy (average ₹520). Details: 2026-11-08 Swiggy order ₹520."
+    },
+    {
+      "id": "Q046",
+      "category": "merchant_lookup",
+      "question": "How much was the restaurant dinner?",
+      "expected_answer": "Spent ₹1,250 across 1 transaction matching restaurant dinner (Restaurant dinner 2026-11-14).",
+      "must_include": [
+        "₹1,250",
+        "1 transaction",
+        "Restaurant dinner",
+        "2026-11-14"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.495,
+      "server_latency_ms": 0.288,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹1,250 across 1 transaction matching restaurant dinner (average ₹1,250). Details: 2026-11-14 Restaurant dinner ₹1,250."
+    },
+    {
+      "id": "Q047",
+      "category": "merchant_lookup",
+      "question": "How much was the Zomato order?",
+      "expected_answer": "Spent ₹460 across 1 transaction matching zomato (Zomato order 2026-11-19).",
+      "must_include": [
+        "₹460",
+        "1 transaction",
+        "Zomato order",
+        "2026-11-19"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.474,
+      "server_latency_ms": 0.271,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹460 across 1 transaction matching zomato (average ₹460). Details: 2026-11-19 Zomato order ₹460."
+    },
+    {
+      "id": "Q048",
+      "category": "merchant_lookup",
+      "question": "How much was the food delivery?",
+      "expected_answer": "Spent ₹610 across 1 transaction matching food delivery (Food delivery 2026-11-26).",
+      "must_include": [
+        "₹610",
+        "1 transaction",
+        "Food delivery",
+        "2026-11-26"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.515,
+      "server_latency_ms": 0.302,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹610 across 1 transaction matching food delivery (average ₹610). Details: 2026-11-26 Food delivery ₹610."
+    },
+    {
+      "id": "Q049",
+      "category": "merchant_lookup",
+      "question": "How much did I spend at the pharmacy?",
+      "expected_answer": "Spent ₹705 across 2 transactions matching pharmacy (Pharmacy 2026-11-09; Pharmacy 2026-11-22).",
+      "must_include": [
+        "₹705",
+        "2 transactions",
+        "Pharmacy"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.494,
+      "server_latency_ms": 0.3,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹705 across 2 transactions matching pharmacy (average ₹353). Details: 2026-11-22 Pharmacy ₹275; 2026-11-09 Pharmacy ₹430."
+    },
+    {
+      "id": "Q050",
+      "category": "merchant_lookup",
+      "question": "How much was the gym membership?",
+      "expected_answer": "Spent ₹1,200 across 1 transaction matching gym membership (Gym membership 2026-11-16).",
+      "must_include": [
+        "₹1,200",
+        "1 transaction",
+        "Gym membership",
+        "2026-11-16"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.457,
+      "server_latency_ms": 0.277,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹1,200 across 1 transaction matching gym (average ₹1,200). Details: 2026-11-16 Gym membership ₹1,200."
+    },
+    {
+      "id": "Q051",
+      "category": "merchant_lookup",
+      "question": "How much were the movie tickets?",
+      "expected_answer": "Spent ₹750 across 1 transaction matching movie tickets (Movie tickets 2026-11-13).",
+      "must_include": [
+        "₹750",
+        "1 transaction",
+        "Movie tickets",
+        "2026-11-13"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.458,
+      "server_latency_ms": 0.282,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹750 across 1 transaction matching movie tickets (average ₹750). Details: 2026-11-13 Movie tickets ₹750."
+    },
+    {
+      "id": "Q052",
+      "category": "merchant_lookup",
+      "question": "How much was the weekend outing?",
+      "expected_answer": "Spent ₹1,350 across 1 transaction matching weekend outing (Weekend outing 2026-11-29).",
+      "must_include": [
+        "₹1,350",
+        "1 transaction",
+        "Weekend outing",
+        "2026-11-29"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.457,
+      "server_latency_ms": 0.277,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹1,350 across 1 transaction matching weekend outing (average ₹1,350). Details: 2026-11-29 Weekend outing ₹1,350."
+    },
+    {
+      "id": "Q053",
+      "category": "merchant_lookup",
+      "question": "How much was the book purchase?",
+      "expected_answer": "Spent ₹890 across 1 transaction matching book purchase (Book purchase 2026-11-24).",
+      "must_include": [
+        "₹890",
+        "1 transaction",
+        "Book purchase",
+        "2026-11-24"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.46,
+      "server_latency_ms": 0.249,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹890 across 1 transaction matching book purchase (average ₹890). Details: 2026-11-24 Book purchase ₹890."
+    },
+    {
+      "id": "Q054",
+      "category": "merchant_lookup",
+      "question": "How much was the online course?",
+      "expected_answer": "Spent ₹1,499 across 1 transaction matching online course (Online course 2026-11-28).",
+      "must_include": [
+        "₹1,499",
+        "1 transaction",
+        "Online course",
+        "2026-11-28"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.474,
+      "server_latency_ms": 0.253,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹1,499 across 1 transaction matching online course (average ₹1,499). Details: 2026-11-28 Online course ₹1,499."
+    },
+    {
+      "id": "Q055",
+      "category": "merchant_lookup",
+      "question": "How much was the clothing store purchase?",
+      "expected_answer": "Spent ₹3,200 across 1 transaction matching clothing (Clothing store 2026-11-20).",
+      "must_include": [
+        "₹3,200",
+        "1 transaction",
+        "Clothing store",
+        "2026-11-20"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.451,
+      "server_latency_ms": 0.25,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹3,200 across 1 transaction matching clothing store (average ₹3,200). Details: 2026-11-20 Clothing store ₹3,200."
+    },
+    {
+      "id": "Q056",
+      "category": "merchant_lookup",
+      "question": "How much did I earn from salary?",
+      "expected_answer": "Earned ₹42,000 across 1 transaction matching salary (Monthly salary 2026-11-01).",
+      "must_include": [
+        "₹42,000",
+        "1 transaction",
+        "Monthly salary",
+        "2026-11-01",
+        "earned"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.477,
+      "server_latency_ms": 0.294,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You earned ₹42,000 across 1 transaction matching salary (average ₹42,000). Details: 2026-11-01 Monthly salary ₹42,000."
+    },
+    {
+      "id": "Q057",
+      "category": "merchant_lookup",
+      "question": "How much did I earn from freelance?",
+      "expected_answer": "Earned ₹6,500 across 1 transaction matching freelance (Freelance payment 2026-11-11).",
+      "must_include": [
+        "₹6,500",
+        "1 transaction",
+        "Freelance payment",
+        "2026-11-11",
+        "earned"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.469,
+      "server_latency_ms": 0.285,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You earned ₹6,500 across 1 transaction matching freelance (average ₹6,500). Details: 2026-11-11 Freelance payment ₹6,500."
+    },
+    {
+      "id": "Q058",
+      "category": "merchant_lookup",
+      "question": "How much did I receive from the UPI transfer?",
+      "expected_answer": "Earned ₹1,200 across 1 transaction matching upi transfer (UPI transfer from friend 2026-11-25).",
+      "must_include": [
+        "₹1,200",
+        "1 transaction",
+        "UPI transfer from friend",
+        "2026-11-25",
+        "earned"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.48,
+      "server_latency_ms": 0.291,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You earned ₹1,200 across 1 transaction matching upi transfer (average ₹1,200). Details: 2026-11-25 UPI transfer from friend ₹1,200."
+    },
+    {
+      "id": "Q059",
+      "category": "merchant_lookup",
+      "question": "How many transactions did I have at the pharmacy?",
+      "expected_answer": "There were 2 Pharmacy transactions totaling ₹705.",
+      "must_include": [
+        "2 transactions",
+        "₹705",
+        "Pharmacy"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.501,
+      "server_latency_ms": 0.314,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹705 across 2 transactions matching pharmacy (average ₹353). Details: 2026-11-22 Pharmacy ₹275; 2026-11-09 Pharmacy ₹430."
+    },
+    {
+      "id": "Q060",
+      "category": "subscriptions",
+      "question": "How much is Netflix?",
+      "expected_answer": "Netflix costs ₹649/month; total subscription spending is ₹798/month and confirmed waste is ₹0/month.",
+      "must_include": [
+        "Netflix",
+        "₹649/month",
+        "₹798/month",
+        "₹0/month"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.484,
+      "server_latency_ms": 0.282,
+      "tools": [
+        "get_subscription"
+      ],
+      "answer": "Netflix costs ₹649/month from 1 stored charge. Total subscription spending is ₹798/month across 2 subscriptions, and confirmed subscription waste is ₹0/month."
+    },
+    {
+      "id": "Q061",
+      "category": "subscriptions",
+      "question": "How much is YouTube Premium?",
+      "expected_answer": "YouTube Premium costs ₹149/month; total subscription spending is ₹798/month and confirmed waste is ₹0/month.",
+      "must_include": [
+        "YouTube Premium",
+        "₹149/month",
+        "₹798/month",
+        "₹0/month"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.467,
+      "server_latency_ms": 0.254,
+      "tools": [
+        "get_subscription"
+      ],
+      "answer": "YouTube Premium costs ₹149/month from 1 stored charge. Total subscription spending is ₹798/month across 2 subscriptions, and confirmed subscription waste is ₹0/month."
+    },
+    {
+      "id": "Q062",
+      "category": "date_filter",
+      "question": "How much did I spend between 2026-11-01 and 2026-11-10?",
+      "expected_answer": "Spending between 2026-11-01 and 2026-11-10 was ₹8,323 across 9 transactions.",
+      "must_include": [
+        "₹8,323",
+        "9 transactions",
+        "2026-11-01",
+        "2026-11-10"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.531,
+      "server_latency_ms": 0.332,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹8,323 across 9 transactions between 2026-11-01 and 2026-11-10 (average ₹925)."
+    },
+    {
+      "id": "Q063",
+      "category": "date_filter",
+      "question": "How much did I spend between 2026-11-15 and 2026-11-20?",
+      "expected_answer": "Spending between 2026-11-15 and 2026-11-20 was ₹7,408 across 6 transactions.",
+      "must_include": [
+        "₹7,408",
+        "6 transactions",
+        "2026-11-15",
+        "2026-11-20"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.644,
+      "server_latency_ms": 0.329,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹7,408 across 6 transactions between 2026-11-15 and 2026-11-20 (average ₹1,235)."
+    },
+    {
+      "id": "Q064",
+      "category": "date_filter",
+      "question": "How much did I spend between 2026-11-26 and 2026-11-30?",
+      "expected_answer": "Spending between 2026-11-26 and 2026-11-30 was ₹15,769 across 5 transactions.",
+      "must_include": [
+        "₹15,769",
+        "5 transactions",
+        "2026-11-26",
+        "2026-11-30"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.55,
+      "server_latency_ms": 0.334,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹15,769 across 5 transactions between 2026-11-26 and 2026-11-30 (average ₹3,154)."
+    },
+    {
+      "id": "Q065",
+      "category": "date_filter",
+      "question": "How much did I spend on 2026-11-14?",
+      "expected_answer": "Spending on 2026-11-14 was ₹1,250 across 1 transaction.",
+      "must_include": [
+        "₹1,250",
+        "1 transaction",
+        "2026-11-14",
+        "Restaurant dinner"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.509,
+      "server_latency_ms": 0.307,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹1,250 across 1 transaction on 2026-11-14 (average ₹1,250). Details: 2026-11-14 Restaurant dinner ₹1,250."
+    },
+    {
+      "id": "Q066",
+      "category": "date_filter",
+      "question": "How much did I earn on 2026-11-01?",
+      "expected_answer": "Income on 2026-11-01 was ₹42,000 from Monthly salary.",
+      "must_include": [
+        "₹42,000",
+        "1 transaction",
+        "2026-11-01",
+        "Monthly salary"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.509,
+      "server_latency_ms": 0.273,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You received income of ₹42,000 across 1 transaction on 2026-11-01 (average ₹42,000). Details: 2026-11-01 Monthly salary ₹42,000."
+    },
+    {
+      "id": "Q067",
+      "category": "amount_filter",
+      "question": "How many transactions were over ₹2000?",
+      "expected_answer": "There were 4 expense transactions over ₹2,000 totaling ₹19,839.",
+      "must_include": [
+        "4 transactions",
+        "₹19,839",
+        "over ₹2,000"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.522,
+      "server_latency_ms": 0.293,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹19,839 across 4 transactions over ₹2,000 (average ₹4,960)."
+    },
+    {
+      "id": "Q068",
+      "category": "amount_filter",
+      "question": "How many transactions were under ₹300?",
+      "expected_answer": "There were 3 expense transactions under ₹300 totaling ₹669.",
+      "must_include": [
+        "3 transactions",
+        "₹669",
+        "under ₹300"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.515,
+      "server_latency_ms": 0.314,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹669 across 3 transactions under ₹300 (average ₹223). Details: 2026-11-22 Pharmacy ₹275; 2026-11-18 YouTube Premium ₹149; 2026-11-03 Uber ride ₹245."
+    },
+    {
+      "id": "Q069",
+      "category": "amount_filter",
+      "question": "How many transactions were over ₹1000?",
+      "expected_answer": "There were 12 expense transactions over ₹1,000 totaling ₹31,913.",
+      "must_include": [
+        "12 transactions",
+        "₹31,913",
+        "over ₹1,000"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.524,
+      "server_latency_ms": 0.316,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹31,913 across 12 transactions over ₹1,000 (average ₹2,659)."
+    },
+    {
+      "id": "Q070",
+      "category": "amount_filter",
+      "question": "Which transactions were over ₹2000?",
+      "expected_answer": "The 4 expense transactions over ₹2,000 are: Monthly rent ₹12,000; Clothing store ₹3,200; D-Mart groceries ₹2,340; Amazon order - headphones ₹2,299 (total ₹19,839).",
+      "must_include": [
+        "4 transactions",
+        "₹19,839",
+        "Monthly rent",
+        "Clothing store",
+        "D-Mart groceries",
+        "Amazon order"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.513,
+      "server_latency_ms": 0.312,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹19,839 across 4 transactions over ₹2,000 (average ₹4,960). Details: 2026-11-30 Monthly rent ₹12,000; 2026-11-20 Clothing store ₹3,200; 2026-11-12 D-Mart groceries ₹2,340; 2026-11-07 Amazon order - headphones ₹2,299."
+    },
+    {
+      "id": "Q071",
+      "category": "top_transactions",
+      "question": "What are my top 5 expenses?",
+      "expected_answer": "Top 5 expenses: Monthly rent ₹12,000; Clothing store ₹3,200; D-Mart groceries ₹2,340; Amazon order - headphones ₹2,299; BigBasket groceries ₹1,850. Combined total ₹21,689.",
+      "must_include": [
+        "1. Monthly rent — ₹12,000",
+        "2. Clothing store — ₹3,200",
+        "3. D-Mart groceries — ₹2,340",
+        "4. Amazon order - headphones — ₹2,299",
+        "5. BigBasket groceries — ₹1,850",
+        "Combined total: ₹21,689"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.5,
+      "server_latency_ms": 0.3,
+      "tools": [
+        "get_top_transactions"
+      ],
+      "answer": "Your top 5 expenses are: 1. Monthly rent — ₹12,000 (2026-11-30, Rent); 2. Clothing store — ₹3,200 (2026-11-20, Shopping); 3. D-Mart groceries — ₹2,340 (2026-11-12, Groceries); 4. Amazon order - headphones — ₹2,299 (2026-11-07, Shopping); 5. BigBasket groceries — ₹1,850 (2026-11-02, Groceries). Combined total: ₹21,689."
+    },
+    {
+      "id": "Q072",
+      "category": "top_transactions",
+      "question": "What are my top 3 expenses?",
+      "expected_answer": "Top 3 expenses: Monthly rent ₹12,000; Clothing store ₹3,200; D-Mart groceries ₹2,340. Combined total ₹17,540.",
+      "must_include": [
+        "1. Monthly rent — ₹12,000",
+        "2. Clothing store — ₹3,200",
+        "3. D-Mart groceries — ₹2,340",
+        "Combined total: ₹17,540"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.498,
+      "server_latency_ms": 0.299,
+      "tools": [
+        "get_top_transactions"
+      ],
+      "answer": "Your top 3 expenses are: 1. Monthly rent — ₹12,000 (2026-11-30, Rent); 2. Clothing store — ₹3,200 (2026-11-20, Shopping); 3. D-Mart groceries — ₹2,340 (2026-11-12, Groceries). Combined total: ₹17,540."
+    },
+    {
+      "id": "Q073",
+      "category": "top_transactions",
+      "question": "What are the top 3 income transactions?",
+      "expected_answer": "Top 3 incomes: Monthly salary ₹42,000; Freelance payment ₹6,500; UPI transfer from friend ₹1,200. Combined total ₹49,700.",
+      "must_include": [
+        "1. Monthly salary — ₹42,000",
+        "2. Freelance payment — ₹6,500",
+        "3. UPI transfer from friend — ₹1,200",
+        "Combined total: ₹49,700"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.507,
+      "server_latency_ms": 0.311,
+      "tools": [
+        "get_top_transactions"
+      ],
+      "answer": "Your top 3 incomes are: 1. Monthly salary — ₹42,000 (2026-11-01, Income); 2. Freelance payment — ₹6,500 (2026-11-11, Income); 3. UPI transfer from friend — ₹1,200 (2026-11-25, Income). Combined total: ₹49,700."
+    },
+    {
+      "id": "Q074",
+      "category": "date_filter",
+      "question": "How many transactions did I have on 2026-11-01?",
+      "expected_answer": "There was 1 transaction on 2026-11-01, totaling ₹42,000.",
+      "must_include": [
+        "1 transaction",
+        "₹42,000",
+        "2026-11-01",
+        "Monthly salary"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.513,
+      "server_latency_ms": 0.293,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You had 1 transaction on 2026-11-01, totaling ₹42,000 (average ₹42,000). Details: 2026-11-01 Monthly salary ₹42,000."
+    },
+    {
+      "id": "Q075",
+      "category": "amount_filter",
+      "question": "List all transactions over ₹2000",
+      "expected_answer": "There are 4 transactions over ₹2,000 totaling ₹19,839.",
+      "must_include": [
+        "4 transactions",
+        "₹19,839",
+        "Monthly rent",
+        "Clothing store",
+        "D-Mart groceries",
+        "Amazon order"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.506,
+      "server_latency_ms": 0.309,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹19,839 across 4 transactions over ₹2,000 (average ₹4,960). Details: 2026-11-30 Monthly rent ₹12,000; 2026-11-20 Clothing store ₹3,200; 2026-11-12 D-Mart groceries ₹2,340; 2026-11-07 Amazon order - headphones ₹2,299."
+    },
+    {
+      "id": "Q076",
+      "category": "date_filter",
+      "question": "What was my largest expense on 2026-11-30?",
+      "expected_answer": "The expense on 2026-11-30 was ₹12,000 for Monthly rent.",
+      "must_include": [
+        "₹12,000",
+        "1 transaction",
+        "2026-11-30",
+        "Monthly rent"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.489,
+      "server_latency_ms": 0.281,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You spent ₹12,000 across 1 transaction on 2026-11-30 (average ₹12,000). Details: 2026-11-30 Monthly rent ₹12,000."
+    },
+    {
+      "id": "Q077",
+      "category": "date_filter",
+      "question": "How many transactions were there between 2026-11-01 and 2026-11-10?",
+      "expected_answer": "There were 10 transactions between 2026-11-01 and 2026-11-10, totaling ₹50,323.",
+      "must_include": [
+        "10 transactions",
+        "₹50,323",
+        "2026-11-01",
+        "2026-11-10"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.535,
+      "server_latency_ms": 0.346,
+      "tools": [
+        "filter_transactions"
+      ],
+      "answer": "You had 10 transactions between 2026-11-01 and 2026-11-10, totaling ₹50,323 (average ₹5,032)."
+    },
+    {
+      "id": "Q078",
+      "category": "subscriptions",
+      "question": "What is my total subscription spending?",
+      "expected_answer": "Total subscription spending is ₹798/month across 2 active subscriptions: Netflix ₹649/month and YouTube Premium ₹149/month.",
+      "must_include": [
+        "₹798/month",
+        "2 active subscriptions",
+        "Netflix",
+        "YouTube Premium",
+        "₹0/month"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.487,
+      "server_latency_ms": 0.305,
+      "tools": [
+        "get_subscriptions"
+      ],
+      "answer": "Total subscription spending is ₹798/month across 2 active subscriptions: Netflix ₹649/month (1 occurrence), YouTube Premium ₹149/month (1 occurrence). Confirmed subscription waste is ₹0/month (based on duplicate or extra same-month subscription charges). Subscriptions are 2% of total expenses. Recurring subscriptions are not automatically waste; confirmed waste only counts duplicate/extra same-month charges in the stored transactions."
+    },
+    {
+      "id": "Q079",
+      "category": "subscriptions",
+      "question": "What is my confirmed subscription waste?",
+      "expected_answer": "Confirmed subscription waste is ₹0/month because there are no duplicate same-month charges; total subscription spending is ₹798/month.",
+      "must_include": [
+        "Confirmed subscription waste is ₹0/month",
+        "duplicate",
+        "₹798/month"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.48,
+      "server_latency_ms": 0.301,
+      "tools": [
+        "get_subscriptions"
+      ],
+      "answer": "Total subscription spending is ₹798/month across 2 active subscriptions: Netflix ₹649/month (1 occurrence), YouTube Premium ₹149/month (1 occurrence). Confirmed subscription waste is ₹0/month (based on duplicate or extra same-month subscription charges). Subscriptions are 2% of total expenses. Recurring subscriptions are not automatically waste because bank statements do not show usage; review each service before cancelling, and treat only confirmed duplicate charges as waste."
+    },
+    {
+      "id": "Q080",
+      "category": "subscriptions",
+      "question": "How many subscriptions do I have?",
+      "expected_answer": "There are 2 active subscriptions: Netflix and YouTube Premium.",
+      "must_include": [
+        "2 active subscriptions",
+        "Netflix",
+        "YouTube Premium",
+        "₹798/month"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.48,
+      "server_latency_ms": 0.294,
+      "tools": [
+        "get_subscriptions"
+      ],
+      "answer": "Total subscription spending is ₹798/month across 2 active subscriptions: Netflix ₹649/month (1 occurrence), YouTube Premium ₹149/month (1 occurrence). Confirmed subscription waste is ₹0/month (based on duplicate or extra same-month subscription charges). Subscriptions are 2% of total expenses. Recurring subscriptions are not automatically waste; confirmed waste only counts duplicate/extra same-month charges in the stored transactions."
+    },
+    {
+      "id": "Q081",
+      "category": "subscriptions",
+      "question": "Which subscriptions do I have and what do they cost?",
+      "expected_answer": "Netflix costs ₹649/month and YouTube Premium costs ₹149/month; total ₹798/month.",
+      "must_include": [
+        "Netflix",
+        "₹649/month",
+        "YouTube Premium",
+        "₹149/month",
+        "₹798/month"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.5,
+      "server_latency_ms": 0.316,
+      "tools": [
+        "get_subscriptions"
+      ],
+      "answer": "Total subscription spending is ₹798/month across 2 active subscriptions: Netflix ₹649/month (1 occurrence), YouTube Premium ₹149/month (1 occurrence). Confirmed subscription waste is ₹0/month (based on duplicate or extra same-month subscription charges). Subscriptions are 2% of total expenses. Recurring subscriptions are not automatically waste; confirmed waste only counts duplicate/extra same-month charges in the stored transactions."
+    },
+    {
+      "id": "Q082",
+      "category": "subscriptions",
+      "question": "Should I cancel Netflix?",
+      "expected_answer": "Netflix costs ₹649/month. Confirmed subscription waste is ₹0/month, so it is not automatically waste; review usage before cancelling.",
+      "must_include": [
+        "Netflix",
+        "₹649/month",
+        "not automatically waste",
+        "₹0/month"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.462,
+      "server_latency_ms": 0.282,
+      "tools": [
+        "get_subscription"
+      ],
+      "answer": "Netflix costs ₹649/month from 1 stored charge. Confirmed subscription waste is ₹0/month, so it is not automatically waste; review whether you actually use it before cancelling. Total subscription spending is ₹798/month across 2 subscriptions, and confirmed subscription waste is ₹0/month."
+    },
+    {
+      "id": "Q083",
+      "category": "subscriptions",
+      "question": "Should I cancel YouTube Premium?",
+      "expected_answer": "YouTube Premium costs ₹149/month. Confirmed subscription waste is ₹0/month, so it is not automatically waste; review usage before cancelling.",
+      "must_include": [
+        "YouTube Premium",
+        "₹149/month",
+        "not automatically waste",
+        "₹0/month"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.495,
+      "server_latency_ms": 0.268,
+      "tools": [
+        "get_subscription"
+      ],
+      "answer": "YouTube Premium costs ₹149/month from 1 stored charge. Confirmed subscription waste is ₹0/month, so it is not automatically waste; review whether you actually use it before cancelling. Total subscription spending is ₹798/month across 2 subscriptions, and confirmed subscription waste is ₹0/month."
+    },
+    {
+      "id": "Q084",
+      "category": "subscriptions",
+      "question": "Are my subscriptions counted as waste?",
+      "expected_answer": "Confirmed subscription waste is ₹0/month; total subscription spending is ₹798/month and recurring subscriptions are not automatically waste.",
+      "must_include": [
+        "not automatically waste",
+        "₹0/month",
+        "₹798/month",
+        "Netflix",
+        "YouTube Premium"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.489,
+      "server_latency_ms": 0.28,
+      "tools": [
+        "get_subscriptions"
+      ],
+      "answer": "Total subscription spending is ₹798/month across 2 active subscriptions: Netflix ₹649/month (1 occurrence), YouTube Premium ₹149/month (1 occurrence). Confirmed subscription waste is ₹0/month (based on duplicate or extra same-month subscription charges). Subscriptions are 2% of total expenses. Recurring subscriptions are not automatically waste because bank statements do not show usage; review each service before cancelling, and treat only confirmed duplicate charges as waste."
+    },
+    {
+      "id": "Q085",
+      "category": "subscriptions",
+      "question": "How much could I save by cancelling Netflix?",
+      "expected_answer": "Netflix costs ₹649/month; cancelling it would remove that charge, but confirmed waste is ₹0/month so it is not automatically waste.",
+      "must_include": [
+        "Netflix",
+        "₹649/month",
+        "not automatically waste",
+        "₹0/month"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.492,
+      "server_latency_ms": 0.31,
+      "tools": [
+        "get_subscription"
+      ],
+      "answer": "Netflix costs ₹649/month from 1 stored charge. Confirmed subscription waste is ₹0/month, so it is not automatically waste; review whether you actually use it before cancelling. Total subscription spending is ₹798/month across 2 subscriptions, and confirmed subscription waste is ₹0/month."
+    },
+    {
+      "id": "Q086",
+      "category": "subscriptions",
+      "question": "List my recurring payments.",
+      "expected_answer": "Recurring payments total ₹798/month: Netflix ₹649/month and YouTube Premium ₹149/month; confirmed waste ₹0/month.",
+      "must_include": [
+        "₹798/month",
+        "Netflix",
+        "YouTube Premium",
+        "Netflix",
+        "₹0/month"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.479,
+      "server_latency_ms": 0.29,
+      "tools": [
+        "get_subscriptions"
+      ],
+      "answer": "Total subscription spending is ₹798/month across 2 active subscriptions: Netflix ₹649/month (1 occurrence), YouTube Premium ₹149/month (1 occurrence). Confirmed subscription waste is ₹0/month (based on duplicate or extra same-month subscription charges). Subscriptions are 2% of total expenses. Recurring subscriptions are not automatically waste; confirmed waste only counts duplicate/extra same-month charges in the stored transactions."
+    },
+    {
+      "id": "Q087",
+      "category": "subscriptions",
+      "question": "What is my subscription share of total expenses?",
+      "expected_answer": "Subscriptions are 2% of total expenses (₹798/month out of ₹39,060).",
+      "must_include": [
+        "2% of total expenses",
+        "₹798/month",
+        "Netflix",
+        "YouTube Premium"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.5,
+      "server_latency_ms": 0.313,
+      "tools": [
+        "get_subscriptions"
+      ],
+      "answer": "Total subscription spending is ₹798/month across 2 active subscriptions: Netflix ₹649/month (1 occurrence), YouTube Premium ₹149/month (1 occurrence). Confirmed subscription waste is ₹0/month (based on duplicate or extra same-month subscription charges). Subscriptions are 2% of total expenses. Recurring subscriptions are not automatically waste; confirmed waste only counts duplicate/extra same-month charges in the stored transactions."
+    },
+    {
+      "id": "Q088",
+      "category": "subscriptions",
+      "question": "How many active subscriptions do I have and what is the total subscription spending?",
+      "expected_answer": "There are 2 active subscriptions (Netflix and YouTube Premium) with total subscription spending of ₹798/month.",
+      "must_include": [
+        "2 active subscriptions",
+        "₹798/month",
+        "Netflix",
+        "YouTube Premium"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.558,
+      "server_latency_ms": 0.364,
+      "tools": [
+        "get_subscriptions"
+      ],
+      "answer": "Total subscription spending is ₹798/month across 2 active subscriptions: Netflix ₹649/month (1 occurrence), YouTube Premium ₹149/month (1 occurrence). Confirmed subscription waste is ₹0/month (based on duplicate or extra same-month subscription charges). Subscriptions are 2% of total expenses. Recurring subscriptions are not automatically waste; confirmed waste only counts duplicate/extra same-month charges in the stored transactions."
+    },
+    {
+      "id": "Q089",
+      "category": "subscriptions",
+      "question": "Should I cancel my subscriptions?",
+      "expected_answer": "Total subscription spending is ₹798/month with confirmed waste of ₹0/month; recurring subscriptions are not automatically waste, so review usage before cancelling Netflix or YouTube Premium.",
+      "must_include": [
+        "₹798/month",
+        "₹0/month",
+        "not automatically waste",
+        "Netflix",
+        "YouTube Premium"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.515,
+      "server_latency_ms": 0.316,
+      "tools": [
+        "get_subscriptions"
+      ],
+      "answer": "Total subscription spending is ₹798/month across 2 active subscriptions: Netflix ₹649/month (1 occurrence), YouTube Premium ₹149/month (1 occurrence). Confirmed subscription waste is ₹0/month (based on duplicate or extra same-month subscription charges). Subscriptions are 2% of total expenses. Recurring subscriptions are not automatically waste because bank statements do not show usage; review each service before cancelling, and treat only confirmed duplicate charges as waste."
+    },
+    {
+      "id": "Q090",
+      "category": "full_analysis",
+      "question": "Give me a full financial analysis with total income, total expenses, net savings, savings ratio, highest category, subscription breakdown, and 3 saving recommendations.",
+      "expected_answer": "Complete data-grounded financial analysis with all requested metrics, subscription breakdown, and three personalized recommendations.",
+      "must_include": [
+        "₹49,700",
+        "₹39,060",
+        "₹10,640",
+        "21%",
+        "Rent",
+        "₹12,000",
+        "31%",
+        "₹798/month",
+        "₹0/month",
+        "Netflix",
+        "YouTube Premium",
+        "Three practical saving recommendations",
+        "(1)",
+        "(2)",
+        "(3)"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.733,
+      "server_latency_ms": 0.497,
+      "tools": [
+        "get_summary",
+        "get_highest_spending_category",
+        "category_breakdown",
+        "get_subscriptions"
+      ],
+      "answer": "Financial analysis from your stored transactions: Your total income is ₹49,700 across 3 income transactions. Your total expenses are ₹39,060 across 27 expense transactions. Your net savings are ₹10,640. Your savings ratio is 21% of income. Your highest spending category is Rent at ₹12,000, which is 31% of total expenses (₹39,060). Expense breakdown across 11 categories: Rent ₹12,000 (31%), Groceries ₹5,865 (15%), Shopping ₹5,499 (14%), Food & Dining ₹3,220 (8%), Transport ₹2,855 (7%), Utilities ₹2,429 (6%), Education ₹2,389 (6%), Entertainment ₹2,100 (5%), Fitness ₹1,200 (3%), Subscriptions ₹798 (2%), Healthcare ₹705 (2%). Total expenses are ₹39,060. Total subscription spending is ₹798/month across 2 active subscriptions: Netflix ₹649/month (1 occurrence), YouTube Premium ₹149/month (1 occurrence). Confirmed subscription waste is ₹0/month (based on duplicate or extra same-month subscription charges). Subscriptions are 2% of total expenses. Recurring subscriptions are not automatically waste; confirmed waste only counts duplicate/extra same-month charges in the stored transactions. Three practical saving recommendations: (1) Review subscriptions by actual usage rather than assuming recurring means waste: total subscription spending is ₹798/month (2% of expenses) with ₹0/month confirmed waste; check Netflix (₹649/month), YouTube Premium (₹149/month) before renewing. (2) Set a monthly cap on Shopping (₹5,499, 14% of total expenses); trimming it by 20% would free about ₹1,100/month. (3) Automate saving at the start of the month to raise your savings ratio from 21% toward 25%, which needs about ₹1,785 more per month based on your ₹49,700 income."
+    },
+    {
+      "id": "Q091",
+      "category": "full_analysis",
+      "question": "What are my total income, total expenses, net savings, and savings ratio?",
+      "expected_answer": "Income ₹49,700, expenses ₹39,060, net savings ₹10,640, savings ratio 21%.",
+      "must_include": [
+        "₹49,700",
+        "₹39,060",
+        "₹10,640",
+        "21%"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.638,
+      "server_latency_ms": 0.419,
+      "tools": [
+        "get_summary",
+        "get_highest_spending_category",
+        "category_breakdown",
+        "get_subscriptions"
+      ],
+      "answer": "Financial analysis from your stored transactions: Your total income is ₹49,700 across 3 income transactions. Your total expenses are ₹39,060 across 27 expense transactions. Your net savings are ₹10,640. Your savings ratio is 21% of income. Your highest spending category is Rent at ₹12,000, which is 31% of total expenses (₹39,060). Expense breakdown across 11 categories: Rent ₹12,000 (31%), Groceries ₹5,865 (15%), Shopping ₹5,499 (14%), Food & Dining ₹3,220 (8%), Transport ₹2,855 (7%), Utilities ₹2,429 (6%), Education ₹2,389 (6%), Entertainment ₹2,100 (5%), Fitness ₹1,200 (3%), Subscriptions ₹798 (2%), Healthcare ₹705 (2%). Total expenses are ₹39,060. Total subscription spending is ₹798/month across 2 active subscriptions: Netflix ₹649/month (1 occurrence), YouTube Premium ₹149/month (1 occurrence). Confirmed subscription waste is ₹0/month (based on duplicate or extra same-month subscription charges). Subscriptions are 2% of total expenses. Recurring subscriptions are not automatically waste; confirmed waste only counts duplicate/extra same-month charges in the stored transactions. Three practical saving recommendations: (1) Review subscriptions by actual usage rather than assuming recurring means waste: total subscription spending is ₹798/month (2% of expenses) with ₹0/month confirmed waste; check Netflix (₹649/month), YouTube Premium (₹149/month) before renewing. (2) Set a monthly cap on Shopping (₹5,499, 14% of total expenses); trimming it by 20% would free about ₹1,100/month. (3) Automate saving at the start of the month to raise your savings ratio from 21% toward 25%, which needs about ₹1,785 more per month based on your ₹49,700 income."
+    },
+    {
+      "id": "Q092",
+      "category": "full_analysis",
+      "question": "What is my highest spending category and its percentage of total expenses?",
+      "expected_answer": "Rent is the highest category: ₹12,000, 31% of ₹39,060.",
+      "must_include": [
+        "Rent",
+        "₹12,000",
+        "31%",
+        "₹39,060"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.543,
+      "server_latency_ms": 0.341,
+      "tools": [
+        "get_highest_spending_category"
+      ],
+      "answer": "Your highest spending category is Rent at ₹12,000, which is 31% of total expenses (₹39,060)."
+    },
+    {
+      "id": "Q093",
+      "category": "full_analysis",
+      "question": "Give me 3 practical saving recommendations based on my spending.",
+      "expected_answer": "Three recommendations grounded in the data: review ₹798/month subscriptions (confirmed waste ₹0/month), trim Shopping (₹5,499), and raise savings toward 25%.",
+      "must_include": [
+        "Three practical saving recommendations",
+        "(1)",
+        "(2)",
+        "(3)",
+        "₹798/month",
+        "₹0/month",
+        "Shopping",
+        "₹5,499",
+        "25%",
+        "₹1,785"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.619,
+      "server_latency_ms": 0.401,
+      "tools": [
+        "get_summary",
+        "get_highest_spending_category",
+        "category_breakdown",
+        "get_subscriptions"
+      ],
+      "answer": "Financial analysis from your stored transactions: Your total income is ₹49,700 across 3 income transactions. Your total expenses are ₹39,060 across 27 expense transactions. Your net savings are ₹10,640. Your savings ratio is 21% of income. Your highest spending category is Rent at ₹12,000, which is 31% of total expenses (₹39,060). Expense breakdown across 11 categories: Rent ₹12,000 (31%), Groceries ₹5,865 (15%), Shopping ₹5,499 (14%), Food & Dining ₹3,220 (8%), Transport ₹2,855 (7%), Utilities ₹2,429 (6%), Education ₹2,389 (6%), Entertainment ₹2,100 (5%), Fitness ₹1,200 (3%), Subscriptions ₹798 (2%), Healthcare ₹705 (2%). Total expenses are ₹39,060. Total subscription spending is ₹798/month across 2 active subscriptions: Netflix ₹649/month (1 occurrence), YouTube Premium ₹149/month (1 occurrence). Confirmed subscription waste is ₹0/month (based on duplicate or extra same-month subscription charges). Subscriptions are 2% of total expenses. Recurring subscriptions are not automatically waste; confirmed waste only counts duplicate/extra same-month charges in the stored transactions. Three practical saving recommendations: (1) Review subscriptions by actual usage rather than assuming recurring means waste: total subscription spending is ₹798/month (2% of expenses) with ₹0/month confirmed waste; check Netflix (₹649/month), YouTube Premium (₹149/month) before renewing. (2) Set a monthly cap on Shopping (₹5,499, 14% of total expenses); trimming it by 20% would free about ₹1,100/month. (3) Automate saving at the start of the month to raise your savings ratio from 21% toward 25%, which needs about ₹1,785 more per month based on your ₹49,700 income."
+    },
+    {
+      "id": "Q094",
+      "category": "full_analysis",
+      "question": "Analyze my spending and tell me my total income, expenses, savings ratio, highest category, subscriptions, and whether I should cancel Netflix, with 3 saving tips.",
+      "expected_answer": "Full analysis plus a Netflix-specific, data-grounded cancellation answer and three recommendations.",
+      "must_include": [
+        "₹49,700",
+        "₹39,060",
+        "₹10,640",
+        "21%",
+        "Rent",
+        "₹12,000",
+        "31%",
+        "₹798/month",
+        "₹0/month",
+        "Netflix",
+        "YouTube Premium",
+        "Three practical saving recommendations",
+        "(1)",
+        "(2)",
+        "(3)",
+        "Specifically for Netflix",
+        "₹649/month",
+        "not automatically waste"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.728,
+      "server_latency_ms": 0.505,
+      "tools": [
+        "get_summary",
+        "get_highest_spending_category",
+        "category_breakdown",
+        "get_subscriptions",
+        "get_subscription"
+      ],
+      "answer": "Financial analysis from your stored transactions: Your total income is ₹49,700 across 3 income transactions. Your total expenses are ₹39,060 across 27 expense transactions. Your net savings are ₹10,640. Your savings ratio is 21% of income. Your highest spending category is Rent at ₹12,000, which is 31% of total expenses (₹39,060). Expense breakdown across 11 categories: Rent ₹12,000 (31%), Groceries ₹5,865 (15%), Shopping ₹5,499 (14%), Food & Dining ₹3,220 (8%), Transport ₹2,855 (7%), Utilities ₹2,429 (6%), Education ₹2,389 (6%), Entertainment ₹2,100 (5%), Fitness ₹1,200 (3%), Subscriptions ₹798 (2%), Healthcare ₹705 (2%). Total expenses are ₹39,060. Total subscription spending is ₹798/month across 2 active subscriptions: Netflix ₹649/month (1 occurrence), YouTube Premium ₹149/month (1 occurrence). Confirmed subscription waste is ₹0/month (based on duplicate or extra same-month subscription charges). Subscriptions are 2% of total expenses. Recurring subscriptions are not automatically waste because bank statements do not show usage; review each service before cancelling, and treat only confirmed duplicate charges as waste. Three practical saving recommendations: (1) Review subscriptions by actual usage rather than assuming recurring means waste: total subscription spending is ₹798/month (2% of expenses) with ₹0/month confirmed waste; check Netflix (₹649/month), YouTube Premium (₹149/month) before renewing. (2) Set a monthly cap on Shopping (₹5,499, 14% of total expenses); trimming it by 20% would free about ₹1,100/month. (3) Automate saving at the start of the month to raise your savings ratio from 21% toward 25%, which needs about ₹1,785 more per month based on your ₹49,700 income. Specifically for Netflix: it costs ₹649/month and its confirmed waste is ₹0/month; recurring subscriptions are not automatically waste, so cancel only if you do not use it."
+    },
+    {
+      "id": "Q095",
+      "category": "full_analysis",
+      "question": "Where did my money go?",
+      "expected_answer": "Data-grounded spending overview covering income, expenses, savings, categories, subscriptions, and recommendations.",
+      "must_include": [
+        "₹49,700",
+        "₹39,060",
+        "₹10,640",
+        "21%",
+        "Rent",
+        "₹12,000",
+        "31%",
+        "₹798/month",
+        "₹0/month",
+        "Netflix",
+        "YouTube Premium",
+        "Three practical saving recommendations",
+        "(1)",
+        "(2)",
+        "(3)",
+        "Groceries",
+        "₹5,865",
+        "Shopping",
+        "₹5,499"
+      ],
+      "missing_checks": [],
+      "handled": true,
+      "correct": true,
+      "client_latency_ms": 0.585,
+      "server_latency_ms": 0.367,
+      "tools": [
+        "get_summary",
+        "get_highest_spending_category",
+        "category_breakdown",
+        "get_subscriptions"
+      ],
+      "answer": "Financial analysis from your stored transactions: Your total income is ₹49,700 across 3 income transactions. Your total expenses are ₹39,060 across 27 expense transactions. Your net savings are ₹10,640. Your savings ratio is 21% of income. Your highest spending category is Rent at ₹12,000, which is 31% of total expenses (₹39,060). Expense breakdown across 11 categories: Rent ₹12,000 (31%), Groceries ₹5,865 (15%), Shopping ₹5,499 (14%), Food & Dining ₹3,220 (8%), Transport ₹2,855 (7%), Utilities ₹2,429 (6%), Education ₹2,389 (6%), Entertainment ₹2,100 (5%), Fitness ₹1,200 (3%), Subscriptions ₹798 (2%), Healthcare ₹705 (2%). Total expenses are ₹39,060. Total subscription spending is ₹798/month across 2 active subscriptions: Netflix ₹649/month (1 occurrence), YouTube Premium ₹149/month (1 occurrence). Confirmed subscription waste is ₹0/month (based on duplicate or extra same-month subscription charges). Subscriptions are 2% of total expenses. Recurring subscriptions are not automatically waste; confirmed waste only counts duplicate/extra same-month charges in the stored transactions. Three practical saving recommendations: (1) Review subscriptions by actual usage rather than assuming recurring means waste: total subscription spending is ₹798/month (2% of expenses) with ₹0/month confirmed waste; check Netflix (₹649/month), YouTube Premium (₹149/month) before renewing. (2) Set a monthly cap on Shopping (₹5,499, 14% of total expenses); trimming it by 20% would free about ₹1,100/month. (3) Automate saving at the start of the month to raise your savings ratio from 21% toward 25%, which needs about ₹1,785 more per month based on your ₹49,700 income."
+    }
+  ]
+}

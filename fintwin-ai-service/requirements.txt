@@ -1,0 +1,2 @@
+# FinTwin AI service uses only the Python standard library.
+# No third-party runtime dependencies are required.

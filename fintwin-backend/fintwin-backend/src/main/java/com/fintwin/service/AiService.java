@@ -45,6 +45,7 @@ public class AiService {
     private static final Logger logger = LoggerFactory.getLogger(AiService.class);
 
     private static final String FALLBACK_MODEL = "fintwin-fallback";
+    private static final String PYTHON_TOOLS_MODEL = "fintwin-python-tools";
 
     private static final Set<String> QUESTION_STOPWORDS = Set.of(
             "what", "where", "when", "which", "why", "how", "did", "does", "this", "that",
@@ -105,6 +106,7 @@ public class AiService {
     private final DashboardService dashboardService;
     private final TransactionService transactionService;
     private final RestClient restClient;
+    private final RestClient pythonRestClient;
     private final String apiKey;
     private final String model;
     private final int maxTokens;
@@ -115,7 +117,9 @@ public class AiService {
                      @Value("${app.ai.model:gpt-4o-mini}") String model,
                      @Value("${app.ai.base-url:https://api.openai.com/v1}") String baseUrl,
                      @Value("${app.ai.timeout-seconds:20}") long timeoutSeconds,
-                     @Value("${app.ai.max-tokens:1400}") int maxTokens) {
+                     @Value("${app.ai.max-tokens:1400}") int maxTokens,
+                     @Value("${app.ai.python-service-url:}") String pythonServiceUrl,
+                     @Value("${app.ai.python-service-timeout-seconds:5}") long pythonServiceTimeoutSeconds) {
         this.dashboardService = dashboardService;
         this.transactionService = transactionService;
         this.apiKey = apiKey;
@@ -130,6 +134,19 @@ public class AiService {
                 .requestFactory(requestFactory)
                 .baseUrl(baseUrl)
                 .build();
+
+        if (StringUtils.hasText(pythonServiceUrl)) {
+            SimpleClientHttpRequestFactory pythonRequestFactory = new SimpleClientHttpRequestFactory();
+            pythonRequestFactory.setConnectTimeout(2000);
+            pythonRequestFactory.setReadTimeout(
+                    (int) Math.min(Math.max(1, pythonServiceTimeoutSeconds) * 1000L, Integer.MAX_VALUE));
+            this.pythonRestClient = RestClient.builder()
+                    .requestFactory(pythonRequestFactory)
+                    .baseUrl(pythonServiceUrl.trim().replaceAll("/+$", ""))
+                    .build();
+        } else {
+            this.pythonRestClient = null;
+        }
     }
 
     /**
@@ -139,6 +156,14 @@ public class AiService {
         String question = rawQuestion == null ? "" : rawQuestion.trim();
         if (!StringUtils.hasText(question)) {
             throw new IllegalArgumentException("Question is required");
+        }
+
+        // Optional small Python service: deterministic tool-calling over stored
+        // transactions. Unsupported questions return handled=false so the existing
+        // LLM / data-grounded fallback path below can answer them.
+        AiChatResponse pythonReply = tryPythonToolService(userEmail, question);
+        if (pythonReply != null) {
+            return pythonReply;
         }
 
         validateConfiguration();
@@ -179,6 +204,61 @@ public class AiService {
             logger.error("AI assistant request failed for user {}: {}", userEmail, ex.getMessage());
             return fallbackOrThrow(userEmail, question,
                     "AI assistant is temporarily unavailable. Please try again.");
+        }
+    }
+
+    private AiChatResponse tryPythonToolService(String userEmail, String question) {
+        if (pythonRestClient == null) {
+            return null;
+        }
+        try {
+            List<TransactionDTO> transactions = transactionService.getUserTransactions(userEmail);
+            if (transactions == null || transactions.isEmpty()) {
+                return null;
+            }
+
+            List<Map<String, Object>> txPayload = new ArrayList<>();
+            for (TransactionDTO tx : transactions) {
+                Map<String, Object> item = new LinkedHashMap<>();
+                item.put("date", tx.getTransactionDate() == null ? "" : tx.getTransactionDate().toString());
+                item.put("description", tx.getDescription());
+                item.put("amount", tx.getAmount());
+                item.put("type", tx.getTransactionType() == null ? "EXPENSE" : tx.getTransactionType().name());
+                item.put("category", tx.getCategory() == null ? "MISCELLANEOUS" : tx.getCategory().name());
+                item.put("subscription", tx.isSubscription());
+                txPayload.add(item);
+            }
+
+            Map<String, Object> payload = new LinkedHashMap<>();
+            payload.put("question", question);
+            payload.put("transactions", txPayload);
+
+            JsonNode response = pythonRestClient.post()
+                    .uri("/ask")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(payload)
+                    .retrieve()
+                    .body(JsonNode.class);
+
+            if (response == null || !response.path("handled").asBoolean(false)) {
+                return null;
+            }
+            String answer = response.path("answer").asText("").trim();
+            if (!StringUtils.hasText(answer)) {
+                return null;
+            }
+            logger.info("AI assistant answered for {} using local Python tool-calling service", userEmail);
+            return AiChatResponse.builder()
+                    .reply(answer)
+                    .model(PYTHON_TOOLS_MODEL)
+                    .build();
+        } catch (RestClientResponseException ex) {
+            logger.warn("Python tool service returned HTTP {} for {}: {}",
+                    ex.getStatusCode().value(), userEmail, ex.getResponseBodyAsString());
+            return null;
+        } catch (Exception ex) {
+            logger.warn("Python tool service unavailable for {}: {}", userEmail, ex.getMessage());
+            return null;
         }
     }
 

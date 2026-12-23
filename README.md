@@ -2,10 +2,11 @@
 
 FinTwin is a financial analytics platform that helps users upload transaction data, understand spending behavior, detect recurring subscriptions, and review actionable dashboard insights.
 
-The repository contains two runnable applications:
+The repository contains three runnable applications:
 
 - `fintwin-insights`: a React + Vite frontend dashboard
 - `fintwin-backend`: a Spring Boot API service
+- `fintwin-ai-service`: a small zero-dependency Python tool-calling service over stored transaction data
 
 ## What FinTwin Does
 
@@ -19,6 +20,7 @@ The repository contains two runnable applications:
 
 - Frontend: React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Recharts, Chart.js
 - Backend: Java 17, Spring Boot 3.2, Spring Security, Spring Data JPA, JWT, Apache Commons CSV
+- Local AI tool service: Python 3 standard library HTTP server (no third-party runtime dependencies)
 - Local Database: H2 for development, with MySQL-ready configuration retained in the backend codebase
 
 ## Repository Structure
@@ -26,7 +28,8 @@ The repository contains two runnable applications:
 ```text
 FINTWIN/
 ├── fintwin-insights/        # Frontend dashboard
-└── fintwin-backend/         # Spring Boot backend
+├── fintwin-backend/         # Spring Boot backend
+└── fintwin-ai-service/      # Python tool-calling service + benchmark
 ```
 
 ## Running Locally
@@ -52,6 +55,28 @@ npm run dev
 
 The frontend runs on `http://localhost:5173`.
 
+### 3. Start the Python tool-calling AI service (optional)
+
+```bash
+cd fintwin-ai-service
+python3 app.py
+```
+
+The service runs on `http://localhost:8000` and requires only Python 3 — there are no pip dependencies.
+
+- `GET /health` — health check
+- `POST /ask` — body `{"question": "...", "transactions": [...], "overview": {...optional...}}` (if `transactions` is omitted it uses `data/bank_statement_nov_2026.csv`)
+- It returns `answer`, `handled`, `tool_calls` (the actual tools invoked and their results), `latency_ms`, and `usage` (`cost_usd: 0.0`, no paid calls).
+- Ask it about totals, savings/savings ratio, categories, merchants, date ranges, amount thresholds, top transactions, subscriptions/subscription waste, multi-part financial analyses, and saving recommendations.
+- To route supported backend chat questions through this service, set `PYTHON_AI_URL=http://localhost:8000` before starting the backend. Unsupported questions and service failures fall back to the existing LLM/fallback path.
+
+Run its tests and benchmark:
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 benchmark/run_benchmark.py
+```
+
 ## Environment Notes
 
 - Backend API base: `http://localhost:8080/api`
@@ -63,8 +88,20 @@ The frontend runs on `http://localhost:5173`.
   - `OPENAI_BASE_URL` (optional, defaults to `https://api.openai.com/v1`)
   - `OPENAI_TIMEOUT_SECONDS` (optional, defaults to `20`)
   - `OPENAI_MAX_TOKENS` (optional, defaults to `1400`)
+  - `PYTHON_AI_URL` (optional, e.g. `http://localhost:8000`; when set, supported questions are answered by the local Python tool-calling service first, then the backend sends the stored transaction list to `POST /ask`)
+  - `PYTHON_AI_TIMEOUT_SECONDS` (optional, defaults to `5`)
   The AI prompt requires the model to answer every distinct question in a multi-part request and to include the full financial checklist (income, expenses, net savings, savings ratio, highest spending category with amount and percentage, subscription breakdown, and three personalized recommendations) when financial analysis is requested. If the configured provider returns an error (for example HTTP 429 rate limiting) or a truncated reply, the backend returns a complete data-grounded fallback computed from the user's actual stored transactions and dashboard totals. If `OPENAI_API_KEY` is not set, the chat widget uses its own built-in data-grounded fallback.
+- Python tool-calling service: this is **deterministic tool calling**, not vector-embedding RAG. The controller routes each question to auditable Python tools (`get_summary`, `spending_by_category`, `get_highest_spending_category`, `category_breakdown`, `filter_transactions`, `get_top_transactions`, `get_subscriptions`, `get_subscription`) that compute every number from the supplied/stored transaction records. No external API key, LLM, or embedding service is called.
 - Subscription analytics separate **total subscription spending** (all detected recurring subscriptions) from **confirmed subscription waste** (extra duplicate charges for the same service in the same calendar month). Active recurring subscriptions are not automatically treated as waste because bank statements do not contain usage data.
+
+### Python service benchmark
+
+`fintwin-ai-service/benchmark/` contains 95 known-answer questions built independently from the 30-transaction sample statement, a runner, results JSON, and a Markdown report. Current measured results:
+
+- **Accuracy:** 95/95 questions (100%), 407/407 required fact checks
+- **Latency (local loopback HTTP, mean / median / p95 / p99):** 0.501 ms / 0.490 ms / 0.608 ms / 0.728 ms end-to-end; server processing mean 0.299 ms
+- **Cost:** $0.000000 total / $0.00000000 per question (zero external API calls, zero tokens; local deterministic mode)
+- Full details: `fintwin-ai-service/benchmark/BENCHMARK_REPORT.md`
 
 ## Core User Flow
 
@@ -160,7 +197,12 @@ Common endpoints exposed by the backend include:
 - `GET /api/analytics/habit-score`
 - `GET /api/analytics/credit-score`
 - `GET /api/dashboard/overview`
-- `POST /api/ai/chat` (authenticated LLM-backed financial assistant)
+- `POST /api/ai/chat` (authenticated financial assistant; optionally routed through the Python tool-calling service)
+
+Python service endpoints (`fintwin-ai-service`):
+
+- `GET /health`
+- `POST /ask` — `{question, transactions?, overview?}` → `{answer, handled, tool_calls, latency_ms, usage}`
 
 ## Troubleshooting
 
