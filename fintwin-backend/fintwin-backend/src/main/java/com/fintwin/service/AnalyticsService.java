@@ -2,7 +2,7 @@ package com.fintwin.service;
 
 import com.fintwin.model.AnalyticsResult;
 import com.fintwin.model.Transaction;
-import com.fintwin.model.Transaction.TransactionCategory;
+import com.fintwin.model.Transaction.TransactionType;
 import com.fintwin.model.User;
 import com.fintwin.repository.AnalyticsResultRepository;
 import com.fintwin.repository.TransactionRepository;
@@ -15,7 +15,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.math.MathContext;
 import java.math.RoundingMode;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -28,14 +27,14 @@ import java.util.stream.Collectors;
  *  - Alternative Credit Score (300–900)
  *  - Subscription waste
  *  - Category breakdowns
+ *
+ * All figures are derived from the user's stored transactions
+ * (signed expense/income classification, no assumed income constant).
  */
 @Service
 public class AnalyticsService {
 
     private static final Logger logger = LoggerFactory.getLogger(AnalyticsService.class);
-
-    // Estimated monthly income assumption (can be made configurable)
-    private static final BigDecimal ASSUMED_MONTHLY_INCOME = new BigDecimal("50000");
 
     @Autowired
     private AnalyticsResultRepository analyticsResultRepository;
@@ -68,26 +67,24 @@ public class AnalyticsService {
             throw new IllegalStateException("No transactions found. Please upload a CSV first.");
         }
 
-        // Exclude income/credit inflows from spending analytics.
+        List<Transaction> incomeTransactions = transactions.stream()
+                .filter(this::isIncome)
+                .toList();
         List<Transaction> spendingTransactions = transactions.stream()
-            .filter(t -> !categorizationUtil.isIncomeLike(t.getDescription()))
-            .toList();
+                .filter(t -> !isIncome(t))
+                .toList();
 
-        if (spendingTransactions.isEmpty()) {
-            throw new IllegalStateException("No spending transactions found. Please upload expense entries in CSV.");
-        }
-
-        BigDecimal totalSpending = spendingTransactions.stream()
-                .map(Transaction::getAmount)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        BigDecimal totalIncome = sumAmounts(incomeTransactions);
+        BigDecimal totalSpending = sumAmounts(spendingTransactions);
 
         BigDecimal subscriptionWaste = subscriptionService.getTotalSubscriptionWaste(user.getId());
 
-        BigDecimal savingsRatio = computeSavingsRatio(totalSpending);
+        BigDecimal savingsRatio = computeSavingsRatio(totalIncome, totalSpending);
         BigDecimal spendingStability = computeSpendingStability(spendingTransactions);
 
         int habitScore = computeHabitScore(savingsRatio, spendingStability, subscriptionWaste, totalSpending);
-        int creditScore = computeCreditScore(habitScore, savingsRatio, spendingTransactions.size(), totalSpending);
+        int creditScore = computeCreditScore(habitScore, savingsRatio, spendingTransactions.size(),
+                totalSpending, totalIncome);
 
         // Delete old result and insert fresh
         analyticsResultRepository.deleteByUserId(user.getId());
@@ -98,12 +95,14 @@ public class AnalyticsService {
                 .creditScore(creditScore)
                 .subscriptionWaste(subscriptionWaste)
                 .monthlySpending(totalSpending)
+                .totalIncome(totalIncome)
                 .savingsRatio(savingsRatio)
                 .spendingStability(spendingStability)
                 .build();
 
         AnalyticsResult saved = analyticsResultRepository.save(result);
-        logger.info("Analytics computed for {}: habit={}, credit={}", userEmail, habitScore, creditScore);
+        logger.info("Analytics computed for {}: income={}, expenses={}, habit={}, credit={}",
+                userEmail, totalIncome, totalSpending, habitScore, creditScore);
         return saved;
     }
 
@@ -116,6 +115,24 @@ public class AnalyticsService {
 
         return analyticsResultRepository.findTopByUserIdOrderByComputedAtDesc(user.getId())
                 .orElseGet(() -> computeAndSave(userEmail));
+    }
+
+    /**
+     * Explicit transaction type wins. Legacy rows without a type fall back to
+     * description-based income detection.
+     */
+    private boolean isIncome(Transaction transaction) {
+        TransactionType type = transaction.getTransactionType();
+        if (type != null) {
+            return type == TransactionType.INCOME;
+        }
+        return categorizationUtil.isIncomeLike(transaction.getDescription());
+    }
+
+    private BigDecimal sumAmounts(List<Transaction> transactions) {
+        return transactions.stream()
+                .map(t -> t.getAmount() == null ? BigDecimal.ZERO : t.getAmount().abs())
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
     /**
@@ -159,12 +176,13 @@ public class AnalyticsService {
      *
      * Based on behavioral financial analysis:
      *  - Financial habit score is the primary driver (maps 0–100 → 300–900)
-     *  - Modulated by savings ratio and transaction count
+     *  - Modulated by savings ratio, transaction count and actual spending/income ratio
      */
     private int computeCreditScore(int habitScore,
                                     BigDecimal savingsRatio,
                                     int transactionCount,
-                                    BigDecimal totalSpending) {
+                                    BigDecimal totalSpending,
+                                    BigDecimal totalIncome) {
         // Base: map habit score from 0–100 to 300–900 range
         double base = 300.0 + (habitScore / 100.0) * 600.0;
 
@@ -174,8 +192,13 @@ public class AnalyticsService {
         // Transaction activity bonus: up to +30 pts
         double activityBonus = Math.min(transactionCount / 50.0, 1.0) * 30.0;
 
-        // High spending penalty: if spending > 80% of income, penalise
-        double spendRatio = totalSpending.doubleValue() / ASSUMED_MONTHLY_INCOME.doubleValue();
+        // High spending penalty: if spending > 80% of actual income, penalise
+        double spendRatio;
+        if (totalIncome.compareTo(BigDecimal.ZERO) > 0) {
+            spendRatio = totalSpending.doubleValue() / totalIncome.doubleValue();
+        } else {
+            spendRatio = totalSpending.compareTo(BigDecimal.ZERO) > 0 ? 1.0 : 0.0;
+        }
         double spendingPenalty = spendRatio > 0.8 ? (spendRatio - 0.8) * 100.0 : 0.0;
 
         int score = (int) Math.round(base + savingsBonus + activityBonus - spendingPenalty);
@@ -183,13 +206,14 @@ public class AnalyticsService {
     }
 
     /**
-     * Savings ratio = (assumed income - spending) / assumed income
-     * Capped between 0.0 and 1.0.
+     * Savings ratio = (actual income - total spending) / actual income
+     * Capped between 0.0 and 1.0. Returns 0 when no income was recorded.
      */
-    private BigDecimal computeSavingsRatio(BigDecimal totalSpending) {
-        BigDecimal saved = ASSUMED_MONTHLY_INCOME.subtract(totalSpending);
+    private BigDecimal computeSavingsRatio(BigDecimal totalIncome, BigDecimal totalSpending) {
+        if (totalIncome.compareTo(BigDecimal.ZERO) <= 0) return BigDecimal.ZERO;
+        BigDecimal saved = totalIncome.subtract(totalSpending);
         if (saved.compareTo(BigDecimal.ZERO) <= 0) return BigDecimal.ZERO;
-        BigDecimal ratio = saved.divide(ASSUMED_MONTHLY_INCOME, 4, RoundingMode.HALF_UP);
+        BigDecimal ratio = saved.divide(totalIncome, 4, RoundingMode.HALF_UP);
         return ratio.min(BigDecimal.ONE);
     }
 
@@ -205,7 +229,7 @@ public class AnalyticsService {
         Map<String, BigDecimal> dailySpending = transactions.stream()
                 .collect(Collectors.groupingBy(
                         t -> t.getTransactionDate().toString(),
-                        Collectors.reducing(BigDecimal.ZERO, Transaction::getAmount, BigDecimal::add)
+                        Collectors.reducing(BigDecimal.ZERO, t -> t.getAmount().abs(), BigDecimal::add)
                 ));
 
         List<Double> amounts = dailySpending.values().stream()
@@ -230,16 +254,17 @@ public class AnalyticsService {
 
     /**
      * Get spending breakdown by category for a user.
+     * Income rows are excluded.
      */
     public Map<String, BigDecimal> getCategoryBreakdown(Long userId) {
         List<Transaction> transactions = transactionRepository.findByUserIdOrderByTransactionDateDesc(userId);
 
         return transactions.stream()
-                .filter(t -> !categorizationUtil.isIncomeLike(t.getDescription()))
+                .filter(t -> !isIncome(t))
                 .collect(Collectors.groupingBy(
                         t -> t.getCategory().name(),
                         LinkedHashMap::new,
-                        Collectors.reducing(BigDecimal.ZERO, Transaction::getAmount, BigDecimal::add)
+                        Collectors.reducing(BigDecimal.ZERO, t -> t.getAmount().abs(), BigDecimal::add)
                 ));
     }
 

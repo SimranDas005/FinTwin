@@ -44,6 +44,10 @@ public class AnalyticsResult {
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal monthlySpending;
 
+    /** Total income detected in stored transactions */
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal totalIncome;
+
     /** Savings ratio (0.0 to 1.0) */
     @Column(nullable = false, precision = 5, scale = 4)
     private BigDecimal savingsRatio;

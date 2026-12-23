@@ -89,7 +89,7 @@ const UploadTransactions = () => {
     const reader = new FileReader();
     reader.onload = (e) => {
       const text = e.target?.result as string;
-      const rows = text.split('\n').slice(0, 6).map(r => r.split(','));
+      const rows = text.split(/\r?\n/).filter((line) => line.trim().length > 0).slice(0, 6).map(splitCsvLine);
       setPreview(rows);
     };
     reader.readAsText(selectedFile);
@@ -109,7 +109,8 @@ const UploadTransactions = () => {
       setUploading(false);
       setSuccess(true);
       setUploadMessage(
-        `Processed ${result.parsedSuccessfully}/${result.totalRows} rows` +
+        `Processed ${result.parsedSuccessfully} new row(s) out of ${result.totalRows}` +
+        (result.skippedDuplicates ? ` (${result.skippedDuplicates} duplicates skipped)` : '') +
         (result.failedRows ? ` (${result.failedRows} failed)` : '')
       );
       localStorage.setItem('fintwin_last_upload_success', String(Date.now()));
@@ -132,7 +133,7 @@ const UploadTransactions = () => {
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-foreground">Upload Transactions</h1>
         <p className="text-sm text-muted-foreground mt-1">Upload your CSV bank statement to analyze spending</p>
-        <p className="text-xs text-muted-foreground mt-1">Expected columns: date, description, amount</p>
+        <p className="text-xs text-muted-foreground mt-1">Supported: date, description, amount (negative = expense, positive = income) or bank exports with Type / Category / Amount_INR columns</p>
       </div>
 
       <div className="max-w-2xl">

@@ -48,8 +48,10 @@ public class FinancialReportService {
                 "Here is your latest financial summary:%n%n" +
                 "Financial Health Score: %d/100%n" +
                 "Alternative Credit Score: %d%n%n" +
+                "Total Income: %s%n" +
+                "Total Expenses: %s%n" +
+                "Net Savings: %s%n" +
                 "Savings Ratio: %s%%%n" +
-                "Monthly Spending: %s%n" +
                 "Subscription Spending: %s%n" +
                 "Top Spending Category: %s%n%n" +
                 "Recommendation:%n" +
@@ -58,8 +60,10 @@ public class FinancialReportService {
                 userName,
                 overview.getFinancialHabitScore(),
                 overview.getCreditScore(),
-                formatPercentage(overview.getSavingsRatio()),
+                formatCurrency(overview.getTotalIncome()),
                 formatCurrency(overview.getMonthlySpending()),
+                formatCurrency(overview.getSavings()),
+                formatPercentage(overview.getSavingsRatio()),
                 formatCurrency(getSubscriptionSpending(overview)),
                 topCategory,
                 recommendation
@@ -99,7 +103,7 @@ public class FinancialReportService {
         }
 
         if (overview.getSavingsRatio() != null && overview.getSavingsRatio().compareTo(new BigDecimal("0.20")) < 0) {
-            return "Increase savings above 20% of assumed monthly income to strengthen both habit and credit scores.";
+            return "Increase savings above 20% of your actual monthly income to strengthen both habit and credit scores.";
         }
 
         return "Maintain your current savings discipline and keep your largest spending category under control.";

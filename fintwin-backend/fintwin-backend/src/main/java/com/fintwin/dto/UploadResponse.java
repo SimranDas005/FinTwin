@@ -18,6 +18,7 @@ public class UploadResponse {
 
     private int totalRows;
     private int parsedSuccessfully;
+    private int skippedDuplicates;
     private int failedRows;
     private String message;
     private List<TransactionDTO> transactions;

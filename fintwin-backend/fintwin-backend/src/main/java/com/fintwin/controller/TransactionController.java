@@ -41,13 +41,11 @@ public class TransactionController {
     /**
      * Upload a CSV file of bank transactions.
      *
-     * Multipart form-data:
-     *   file: <CSV file>
+     * Supported formats include:
+     *   date,description,amount            (negative = expense, positive = income)
+     *   Date,Description,Category,Type,Amount_INR,Balance_INR
      *
-     * CSV format:
-     *   date,description,amount
-     *   2026-03-01,Swiggy,450
-     *   2026-03-02,Netflix,199
+     * Valid new rows are appended; exact duplicates are skipped instead of overwritten.
      */
     @PostMapping("/upload")
     public ResponseEntity<ApiResponse<UploadResponse>> uploadTransactions(
@@ -59,7 +57,7 @@ public class TransactionController {
         // Parse and save transactions
         UploadResponse uploadResponse = transactionService.uploadTransactions(email, file);
 
-        if (uploadResponse.getParsedSuccessfully() == 0) {
+        if (uploadResponse.getParsedSuccessfully() == 0 && uploadResponse.getSkippedDuplicates() == 0) {
             String message = "No valid transactions were parsed. Ensure CSV has date, description, amount columns.";
             return ResponseEntity
                     .status(HttpStatus.BAD_REQUEST)
@@ -72,8 +70,11 @@ public class TransactionController {
         // Recompute analytics
         analyticsService.computeAndSave(email);
 
-        return ResponseEntity.ok(ApiResponse.success(
-                "CSV uploaded and processed successfully", uploadResponse));
+        String message = uploadResponse.getParsedSuccessfully() > 0
+                ? "CSV uploaded and processed successfully"
+                : "No new transactions imported; duplicate rows were skipped";
+
+        return ResponseEntity.ok(ApiResponse.success(message, uploadResponse));
     }
 
     /**

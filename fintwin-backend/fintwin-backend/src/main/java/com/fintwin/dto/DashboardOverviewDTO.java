@@ -22,8 +22,15 @@ public class DashboardOverviewDTO {
     private int creditScore;
     private BigDecimal subscriptionWaste;
     private BigDecimal monthlySpending;
+    private BigDecimal totalIncome;
+    private BigDecimal totalExpenses;
+    private BigDecimal savings;
     private BigDecimal savingsRatio;
     private BigDecimal spendingStability;
+    private int transactionCount;
+
+    /** Daily expense totals keyed by ISO date (chronological order) */
+    private Map<String, BigDecimal> spendingTrend;
 
     /** Spending breakdown by category */
     private Map<String, BigDecimal> categoryBreakdown;

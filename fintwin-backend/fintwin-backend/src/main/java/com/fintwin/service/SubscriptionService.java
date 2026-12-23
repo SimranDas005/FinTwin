@@ -24,7 +24,8 @@ import java.util.stream.Collectors;
  *
  * Detection logic:
  *  - Transactions flagged as subscriptions (keyword match) are grouped by service name.
- *  - Groups with ≥ 2 occurrences are persisted as Subscription records.
+ *  - Every detected subscription service is persisted, including services that appear
+ *    only once in a single-month statement.
  *  - Monthly amount = average amount across all occurrences.
  */
 @Service
@@ -69,8 +70,6 @@ public class SubscriptionService {
         for (Map.Entry<String, List<Transaction>> entry : grouped.entrySet()) {
             String serviceName = entry.getKey();
             List<Transaction> txs = entry.getValue();
-
-            if (txs.size() < 2) continue; // Require recurring pattern (at least 2 occurrences)
 
             BigDecimal avgAmount = txs.stream()
                     .map(Transaction::getAmount)

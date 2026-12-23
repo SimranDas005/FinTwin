@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { Bot, MessageCircle, Send, Sparkles, X } from 'lucide-react';
 import { aiService, DashboardOverviewPayload } from '@/services/api';
+import { formatCategoryLabel } from '@/lib/utils';
 
 type ChatMessage = {
   id: number;
@@ -25,6 +26,7 @@ const suggestedQuestions = [
   'How can I increase my financial health score?',
   'Should I cancel Netflix?',
   'Why is my credit score low?',
+  'Where did my money go this month?',
 ];
 
 const getBiggestCategory = (overview: DashboardOverviewPayload | null) => {
@@ -56,8 +58,12 @@ const buildHealthScoreAdvice = (overview: DashboardOverviewPayload | null) => {
   const totalSpending = Number(overview?.monthlySpending || 0);
   const subscriptionWaste = Number(overview?.subscriptionWaste || 0);
   const subscriptionWasteShare = totalSpending > 0 ? Math.round((subscriptionWaste / totalSpending) * 100) : 0;
+  const totalIncome = Number(overview?.totalIncome || 0);
+  const totalExpenses = Number(overview?.totalExpenses ?? totalSpending);
+  const netSavings = Number(overview?.savings ?? (totalIncome - totalExpenses));
 
   const actions = [
+    `Your stored transactions show ${formatCurrency(totalIncome)} income and ${formatCurrency(totalExpenses)} expenses, leaving ${formatCurrency(netSavings)} in net savings.`,
     savingsRatio < 20
       ? `Lift your savings ratio from ${savingsRatio}% toward 20%+. Redirect one fixed amount every month before spending starts.`
       : `Your savings ratio is already ${savingsRatio}%, so keep that discipline steady.` ,
@@ -65,7 +71,7 @@ const buildHealthScoreAdvice = (overview: DashboardOverviewPayload | null) => {
       ? `Your spending stability is ${stability}%, so smoother week-to-week spending will help. Reduce impulse-heavy categories first.`
       : `Your spending stability is ${stability}%, which is already supporting the score.` ,
     biggestCategory
-      ? `Your biggest spending category is ${biggestCategory.category} at ${formatCurrency(biggestCategory.value)} (${biggestCategory.share}% of spend). Cutting that by 10-15% is the fastest lever.`
+      ? `Your biggest spending category is ${formatCategoryLabel(biggestCategory.category)} at ${formatCurrency(biggestCategory.value)} (${biggestCategory.share}% of spend). Cutting that by 10-15% is the fastest lever.`
       : 'Upload more transactions to identify the biggest category dragging your score.',
     topSubscription
       ? `Your highest recurring charge is ${topSubscription.serviceName} at ${formatCurrency(Number(topSubscription.monthlyAmount))}/month. Review whether it is still worth the cost.`
@@ -115,7 +121,7 @@ const buildCreditScoreAdvice = (overview: DashboardOverviewPayload | null) => {
       ? `Spending stability is only ${stability}%, which signals irregular cash-flow behavior.`
       : `Spending stability is ${stability}%, so volatility is not the main drag.`,
     biggestCategory
-      ? `${biggestCategory.category} makes up ${biggestCategory.share}% of your spending, which creates concentration risk.`
+      ? `${formatCategoryLabel(biggestCategory.category)} makes up ${biggestCategory.share}% of your spending, which creates concentration risk.`
       : 'Category concentration cannot be measured yet because there is not enough spending data.',
     topSubscription
       ? `Your top recurring bill is ${topSubscription.serviceName} at ${formatCurrency(Number(topSubscription.monthlyAmount))}/month, which also limits score headroom.`
@@ -135,6 +141,9 @@ const generateReply = (rawQuestion: string, overview: DashboardOverviewPayload |
   const subscriptions = overview.subscriptions || [];
   const topSubscription = getTopSubscription(overview);
   const totalSubscriptionSpend = subscriptions.reduce((sum, sub) => sum + Number(sub.monthlyAmount || 0), 0);
+  const totalIncome = Number(overview.totalIncome || 0);
+  const totalExpenses = Number(overview.totalExpenses ?? overview.monthlySpending ?? 0);
+  const netSavings = Number(overview.savings ?? (totalIncome - totalExpenses));
 
   if (
     question.includes('increase my financial health score') ||
@@ -161,12 +170,29 @@ const generateReply = (rawQuestion: string, overview: DashboardOverviewPayload |
   if (question.includes('feature') || question.includes('what can') || question.includes('fintwin')) {
     return [
       'FinTwin gives you a complete money command center:',
-      '- Live dashboard for spending, score, and trends',
-      '- Credit score and financial habit score tracking',
-      '- Subscription detection with waste analysis',
-      '- Category spending insights and top transaction trends',
-      '- AI-style rule-based recommendations from your uploaded data',
+      '- Live dashboard for income, expenses, savings, score, and daily spending trends',
+      '- Credit score and financial habit score tracking from your stored transactions',
+      '- Automatic category and subscription detection, including single-month statements',
+      '- Category spending insights and AI Financial Coach replies grounded in your uploaded records',
+      '- Personalized recommendations computed from your actual income, spending, and recurring costs',
     ].join('\n');
+  }
+
+  if (
+    question.includes('income') ||
+    question.includes('salary') ||
+    question.includes('saving') ||
+    question.includes('save more') ||
+    question.includes('net savings')
+  ) {
+    return [
+      `Total income from your stored transactions is ${formatCurrency(totalIncome)}.`,
+      `Total expenses are ${formatCurrency(totalExpenses)}, leaving ${formatCurrency(netSavings)} in net savings.`,
+      `Your savings ratio is ${savingsRatio}%.`,
+      savingsRatio >= 20
+        ? 'That is at or above the 20% benchmark, so keep protecting your monthly surplus.'
+        : 'Target at least 20% by trimming your largest spending category or a low-use subscription.',
+    ].join(' ');
   }
 
   if (question.includes('credit score') || question.includes('credit')) {
@@ -209,12 +235,14 @@ const generateReply = (rawQuestion: string, overview: DashboardOverviewPayload |
     }
 
     return [
-      `Monthly spending is ${formatCurrency(Number(overview.monthlySpending || 0))}.`,
-      `Largest category is ${biggestCategory.category} at ${formatCurrency(biggestCategory.value)} (${biggestCategory.share}% of spend).`,
+      `Total income is ${formatCurrency(totalIncome)}, total expenses are ${formatCurrency(totalExpenses)}, and net savings are ${formatCurrency(netSavings)}.`,
+      biggestCategory
+        ? `Largest category is ${formatCategoryLabel(biggestCategory.category)} at ${formatCurrency(biggestCategory.value)} (${biggestCategory.share}% of spend).`
+        : '',
       savingsRatio >= 20
         ? `Savings ratio is ${savingsRatio}% which is healthy.`
-        : `Savings ratio is ${savingsRatio}%. Target at least 20% by reducing ${biggestCategory.category.toLowerCase()} spend first.`,
-    ].join(' ');
+        : `Savings ratio is ${savingsRatio}%. Target at least 20% by reducing ${biggestCategory ? formatCategoryLabel(biggestCategory.category).toLowerCase() : 'your largest category'} spend first.`,
+    ].filter(Boolean).join(' ');
   }
 
   return [

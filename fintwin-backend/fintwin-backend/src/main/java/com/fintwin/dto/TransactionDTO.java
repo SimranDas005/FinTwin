@@ -1,6 +1,7 @@
 package com.fintwin.dto;
 
 import com.fintwin.model.Transaction.TransactionCategory;
+import com.fintwin.model.Transaction.TransactionType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -23,6 +24,7 @@ public class TransactionDTO {
     private String description;
     private String normalizedDescription;
     private BigDecimal amount;
+    private TransactionType transactionType;
     private TransactionCategory category;
     private boolean subscription;
 }

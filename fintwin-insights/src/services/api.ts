@@ -22,6 +22,7 @@ export interface AuthPayload {
 export interface UploadPayload {
   totalRows: number;
   parsedSuccessfully: number;
+  skippedDuplicates: number;
   failedRows: number;
   message: string;
   errors?: string[];
@@ -33,6 +34,7 @@ export interface DashboardTransaction {
   description: string;
   normalizedDescription: string;
   amount: number;
+  transactionType: 'INCOME' | 'EXPENSE';
   category: string;
   subscription: boolean;
 }
@@ -44,8 +46,13 @@ export interface DashboardOverviewPayload {
   creditScore: number;
   subscriptionWaste: number;
   monthlySpending: number;
+  totalIncome: number;
+  totalExpenses: number;
+  savings: number;
   savingsRatio: number;
   spendingStability: number;
+  transactionCount: number;
+  spendingTrend: Record<string, number>;
   categoryBreakdown: Record<string, number>;
   subscriptions: SubscriptionPayload[];
   topTransactions: DashboardTransaction[];

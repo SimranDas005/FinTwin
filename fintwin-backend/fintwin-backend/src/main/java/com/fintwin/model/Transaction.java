@@ -43,6 +43,10 @@ public class Transaction {
     private BigDecimal amount;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private TransactionType transactionType;
+
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
     private TransactionCategory category;
 
@@ -57,12 +61,27 @@ public class Transaction {
         this.createdAt = LocalDateTime.now();
     }
 
+    public enum TransactionType {
+        INCOME,
+        EXPENSE
+    }
+
     public enum TransactionCategory {
-        FOOD,
+        GROCERIES,
+        FOOD_DINING,
         SHOPPING,
         TRANSPORT,
+        RENT,
+        UTILITIES,
+        HEALTHCARE,
+        ENTERTAINMENT,
         EDUCATION,
         SUBSCRIPTIONS,
-        MISCELLANEOUS
+        FITNESS,
+        INCOME,
+        TRANSFERS,
+        MISCELLANEOUS,
+        /** Legacy value kept so previously stored rows remain readable. */
+        FOOD
     }
 }

@@ -71,6 +71,13 @@ The frontend runs on `http://localhost:5173`.
 3. Review categorized spend data and subscription patterns
 4. Explore dashboard insights and financial metrics
 
+## CSV Upload Formats
+
+- **Signed statement**: `date,description,amount` — positive amounts are income, negative amounts are expenses. Expenses are auto-categorized (Groceries, Food & Dining, Shopping, Transport, Rent, Utilities, Healthcare, Entertainment, Education, Subscriptions, Fitness, etc.) and subscription services are detected automatically.
+- **Bank export**: `Date,Description,Category,Type,Amount_INR,Balance_INR` — `Type` (`Credit`/`Debit`) determines income vs expense and the optional `Category` column is mapped to FinTwin categories.
+- Separate `Debit`/`Credit` (withdrawal/deposit) columns and common date formats are also supported.
+- Valid rows are appended to your transaction history; exact duplicate rows are skipped. Invalid rows are reported in the upload response.
+
 ## Sample Data
 
 The repository includes sample CSV files for local testing and UI exploration:

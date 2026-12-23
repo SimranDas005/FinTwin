@@ -19,6 +19,7 @@ import ChartCard from '@/components/ChartCard';
 import { analyticsService, DashboardOverviewPayload, emailReportService } from '@/services/api';
 import FinancialHealthScoreCard from '@/components/FinancialHealthScoreCard';
 import AIAssistantWidget from '@/components/AIAssistantWidget';
+import { formatCategoryLabel } from '@/lib/utils';
 
 ChartJS.register(ArcElement, Tooltip, Legend, CategoryScale, LinearScale, PointElement, LineElement, Filler);
 
@@ -126,7 +127,10 @@ const Dashboard = () => {
     [overview]
   );
 
-  const totalSpending = Number(overview?.monthlySpending || 0);
+  const totalIncome = Number(overview?.totalIncome || 0);
+  const totalSpending = Number(overview?.totalExpenses ?? overview?.monthlySpending ?? 0);
+  const netSavings = Number(overview?.savings ?? (totalIncome - totalSpending));
+  const transactionCount = Number(overview?.transactionCount ?? 0);
   const savingsRatioPercent = Math.round(Number(overview?.savingsRatio || 0) * 100);
   const stabilityPercent = Math.round(Number(overview?.spendingStability || 0) * 100);
   const subscriptionWaste = Number(overview?.subscriptionWaste || 0);
@@ -213,6 +217,20 @@ const Dashboard = () => {
   };
 
   const trendPoints = useMemo(() => {
+    const trendEntries = Object.entries(overview?.spendingTrend || {})
+      .sort(([a], [b]) => a.localeCompare(b));
+
+    if (trendEntries.length > 0) {
+      return {
+        labels: trendEntries.map(([date]) => {
+          const [, month, day] = date.split('-');
+          return month && day ? `${day}/${month}` : date;
+        }),
+        data: trendEntries.map(([, amount]) => Number(amount) || 0),
+      };
+    }
+
+    // Backward-compatible fallback for older backend responses.
     const tx = [...(overview?.topTransactions || [])]
       .sort((a, b) => a.transactionDate.localeCompare(b.transactionDate));
 
@@ -245,7 +263,7 @@ const Dashboard = () => {
 
   const spendingData = useMemo(
     () => ({
-      labels: spendingBreakdownEntries.map(([label]) => label),
+      labels: spendingBreakdownEntries.map(([label]) => formatCategoryLabel(label)),
       datasets: [
         {
           data: spendingBreakdownEntries.map(([, amount]) => Number(amount)),
@@ -292,7 +310,7 @@ const Dashboard = () => {
         </div>
         <div className="rounded-xl border border-border/70 bg-card/90 px-4 py-2 shadow-[0_10px_30px_hsl(220_30%_10%/0.05)]">
           <p className="text-xs text-muted-foreground">Last updated: <span className="font-semibold text-foreground">{freshnessLabel}</span></p>
-          <p className="text-xs text-muted-foreground mt-1">Transactions analyzed: <span className="font-semibold text-foreground">{overview?.topTransactions?.length ?? 0}</span></p>
+          <p className="text-xs text-muted-foreground mt-1">Transactions analyzed: <span className="font-semibold text-foreground">{transactionCount}</span></p>
         </div>
       </div>
 
@@ -388,7 +406,7 @@ const Dashboard = () => {
             </div>
             <p className="text-sm text-foreground mt-3">
               {biggestCategory
-                ? `${biggestCategory.percent}% of spending is in ${biggestCategory.key}.`
+                ? `${biggestCategory.percent}% of spending is in ${formatCategoryLabel(biggestCategory.key)}.`
                 : 'Not enough spending data to detect concentration.'}
             </p>
             <button
@@ -442,10 +460,18 @@ const Dashboard = () => {
           <Target className="w-4 h-4 text-primary" />
           <h3 className="text-sm font-semibold text-foreground">Financial Snapshot</h3>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
           <div className="rounded-xl bg-background border border-border/70 px-3 py-3">
-            <p className="text-xs text-muted-foreground">Total Spending</p>
+            <p className="text-xs text-muted-foreground">Total Income</p>
+            <p className="text-lg font-bold text-foreground mt-1">{formatCurrency(totalIncome)}</p>
+          </div>
+          <div className="rounded-xl bg-background border border-border/70 px-3 py-3">
+            <p className="text-xs text-muted-foreground">Total Expenses</p>
             <p className="text-lg font-bold text-foreground mt-1">{formatCurrency(totalSpending)}</p>
+          </div>
+          <div className="rounded-xl bg-background border border-border/70 px-3 py-3">
+            <p className="text-xs text-muted-foreground">Net Savings</p>
+            <p className="text-lg font-bold text-foreground mt-1">{formatCurrency(netSavings)}</p>
           </div>
           <div className="rounded-xl bg-background border border-border/70 px-3 py-3">
             <p className="text-xs text-muted-foreground">Subscription Spending</p>
@@ -453,7 +479,7 @@ const Dashboard = () => {
           </div>
           <div className="rounded-xl bg-background border border-border/70 px-3 py-3">
             <p className="text-xs text-muted-foreground">Top Category</p>
-            <p className="text-lg font-bold text-foreground mt-1">{biggestCategory?.key || 'N/A'}</p>
+            <p className="text-lg font-bold text-foreground mt-1">{biggestCategory ? formatCategoryLabel(biggestCategory.key) : 'N/A'}</p>
           </div>
           <div className="rounded-xl bg-background border border-border/70 px-3 py-3">
             <p className="text-xs text-muted-foreground">Savings Ratio</p>
@@ -463,7 +489,7 @@ const Dashboard = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <ChartCard title="Top Transactions Trend">
+        <ChartCard title="Spending Trend">
           <div className="h-[300px]">
             {hasTrendData ? (
               <Line data={trendData} options={chartOptions} />

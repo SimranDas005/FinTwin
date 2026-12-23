@@ -11,8 +11,6 @@ type SimulatorState = Record<number, { removed: boolean; usage: number }>;
 
 type InsightItem = { label: string; value: string; description: string; trend: Trend };
 
-const ASSUMED_MONTHLY_INCOME = 50000;
-
 const TrendIcon = ({ trend }: { trend: 'up' | 'down' | 'neutral' }) => {
   if (trend === 'up') return <TrendingUp className="w-5 h-5 text-success" />;
   if (trend === 'down') return <TrendingDown className="w-5 h-5 text-destructive" />;
@@ -53,11 +51,16 @@ const computeHabitScore = (savingsRatio: number, spendingStability: number, subs
   return Math.round(clamp(savingsScore + stabilityScore + subScore + 10, 0, 100));
 };
 
-const computeCreditEstimate = (habitScore: number, savingsRatio: number, totalSpending: number) => {
+const computeSavingsRatio = (income: number, totalSpending: number) => {
+  if (income <= 0) return 0;
+  return clamp((income - totalSpending) / income, 0, 1);
+};
+
+const computeCreditEstimate = (habitScore: number, savingsRatio: number, totalSpending: number, monthlyIncome: number) => {
   const base = 300 + (habitScore / 100) * 600;
   const savingsBonus = savingsRatio * 60;
   const activityBonus = 18; // Kept constant in simulation.
-  const spendRatio = totalSpending / ASSUMED_MONTHLY_INCOME;
+  const spendRatio = monthlyIncome > 0 ? totalSpending / monthlyIncome : (totalSpending > 0 ? 1 : 0);
   const spendingPenalty = spendRatio > 0.8 ? (spendRatio - 0.8) * 100 : 0;
   return Math.round(clamp(base + savingsBonus + activityBonus - spendingPenalty, 300, 900));
 };
@@ -102,11 +105,13 @@ const Insights = () => {
   }, []);
 
   const spendingTrendData = useMemo(() => {
-    const grouped = transactions.reduce<Record<string, number>>((acc, tx) => {
-      const key = tx.transactionDate;
-      acc[key] = (acc[key] || 0) + Number(tx.amount || 0);
-      return acc;
-    }, {});
+    const grouped = transactions
+      .filter((tx) => tx.transactionType !== 'INCOME')
+      .reduce<Record<string, number>>((acc, tx) => {
+        const key = tx.transactionDate;
+        acc[key] = (acc[key] || 0) + Math.abs(Number(tx.amount || 0));
+        return acc;
+      }, {});
 
     return Object.entries(grouped)
       .sort(([a], [b]) => a.localeCompare(b))
@@ -150,6 +155,12 @@ const Insights = () => {
     return 'Needs Attention';
   }, [financialHealthScore, previousHealthScore]);
 
+  const healthRecommendation = financialHealthScore >= 70
+    ? 'Healthy momentum. Maintain savings discipline and keep recurring costs optimized.'
+    : financialHealthScore >= 40
+      ? 'Improve savings and reduce subscriptions to increase your score.'
+      : 'Needs attention: cut high recurring costs and reduce category concentration this month.';
+
   const overallSignals = useMemo(() => {
     const savingsPercent = Math.round(Number(overview?.savingsRatio ?? 0) * 100);
     const stabilityPercent = Math.round(Number(overview?.spendingStability ?? 0) * 100);
@@ -187,7 +198,8 @@ const Insights = () => {
     const habit = Number(overview?.financialHabitScore ?? 0);
     const savingsRatio = Number(overview?.savingsRatio ?? 0);
     const spending = Number(overview?.monthlySpending ?? 0);
-    const affordability = clamp(1 - spending / ASSUMED_MONTHLY_INCOME, 0, 1);
+    const monthlyIncome = Number(overview?.totalIncome ?? 0);
+    const affordability = monthlyIncome > 0 ? clamp(1 - spending / monthlyIncome, 0, 1) : 0;
 
     const eligibilityFactor =
       (creditScore / 900) * 0.45 +
@@ -206,9 +218,10 @@ const Insights = () => {
     const baselineSpending = Number(overview?.monthlySpending ?? 0);
     const baselineWaste = Number(overview?.subscriptionWaste ?? 0);
     const stability = Number(overview?.spendingStability ?? 0);
+    const monthlyIncome = Number(overview?.totalIncome ?? 0);
 
     if (!subscriptions.length) {
-      const savingsRatio = clamp((ASSUMED_MONTHLY_INCOME - baselineSpending) / ASSUMED_MONTHLY_INCOME, 0, 1);
+      const savingsRatio = computeSavingsRatio(monthlyIncome, baselineSpending);
       const habitScore = computeHabitScore(savingsRatio, stability, baselineWaste, baselineSpending);
       return {
         monthlySavings: 0,
@@ -216,7 +229,7 @@ const Insights = () => {
         projectedSpending: baselineSpending,
         projectedSavingsRatio: savingsRatio,
         projectedHabitScore: habitScore,
-        projectedCreditScore: computeCreditEstimate(habitScore, savingsRatio, baselineSpending),
+        projectedCreditScore: computeCreditEstimate(habitScore, savingsRatio, baselineSpending, monthlyIncome),
       };
     }
 
@@ -229,9 +242,9 @@ const Insights = () => {
 
     const monthlySavings = clamp(baselineWaste - projectedWaste, 0, baselineSpending);
     const projectedSpending = Math.max(0, baselineSpending - monthlySavings);
-    const projectedSavingsRatio = clamp((ASSUMED_MONTHLY_INCOME - projectedSpending) / ASSUMED_MONTHLY_INCOME, 0, 1);
+    const projectedSavingsRatio = computeSavingsRatio(monthlyIncome, projectedSpending);
     const projectedHabitScore = computeHabitScore(projectedSavingsRatio, stability, projectedWaste, projectedSpending);
-    const projectedCreditScore = computeCreditEstimate(projectedHabitScore, projectedSavingsRatio, projectedSpending);
+    const projectedCreditScore = computeCreditEstimate(projectedHabitScore, projectedSavingsRatio, projectedSpending, monthlyIncome);
 
     return {
       monthlySavings,
@@ -356,7 +369,7 @@ const Insights = () => {
       </div>
 
       <div className="max-w-3xl mb-6">
-        <FinancialHealthScoreCard score={financialHealthScore} status={healthStatus} />
+        <FinancialHealthScoreCard score={financialHealthScore} recommendation={healthRecommendation} />
       </div>
 
       <div className="chart-card mb-6 max-w-3xl">
@@ -392,7 +405,7 @@ const Insights = () => {
           financialHabitScore={Number(overview?.financialHabitScore ?? 0)}
           creditScore={Number(overview?.creditScore ?? 0)}
           subscriptions={subscriptions}
-          analyzedTransactions={transactions.length}
+          analyzedTransactions={Number(overview?.transactionCount ?? transactions.length)}
           spendingTrend={spendingTrendData}
         />
       </section>

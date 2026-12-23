@@ -6,8 +6,6 @@ import { LineChart, Line, ResponsiveContainer, CartesianGrid, XAxis, YAxis, Tool
 import { analyticsService, SubscriptionPayload, transactionService, TransactionPayload } from '@/services/api';
 import { toast } from 'sonner';
 
-const ASSUMED_MONTHLY_INCOME = 50000;
-
 const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
 
 const subscriptionGroup = (service: string) => {
@@ -37,6 +35,7 @@ const Subscriptions = () => {
   const [subscriptions, setSubscriptions] = useState<SubscriptionPayload[]>([]);
   const [transactions, setTransactions] = useState<TransactionPayload[]>([]);
   const [monthlySpending, setMonthlySpending] = useState(0);
+  const [totalIncome, setTotalIncome] = useState(0);
   const [savingsRatio, setSavingsRatio] = useState(0);
   const [financialHabitScore, setFinancialHabitScore] = useState(0);
   const [selectedCancelId, setSelectedCancelId] = useState<number | null>(null);
@@ -54,6 +53,7 @@ const Subscriptions = () => {
       setSubscriptions(subsResp.data.data || []);
       setTransactions(txResp.data.data || []);
       setMonthlySpending(Number(dashboardResp.data.data?.monthlySpending || 0));
+      setTotalIncome(Number(dashboardResp.data.data?.totalIncome || 0));
       setSavingsRatio(Number(dashboardResp.data.data?.savingsRatio || 0));
       setFinancialHabitScore(Number(dashboardResp.data.data?.financialHabitScore || 0));
     } catch (error: any) {
@@ -131,14 +131,17 @@ const Subscriptions = () => {
   const cancelImpact = useMemo(() => {
     if (!cancelTarget) return null;
     const monthlySave = Number(cancelTarget.monthlyAmount || 0);
-    const newSavingsRatioPercent = Math.round((savingsRatio + monthlySave / ASSUMED_MONTHLY_INCOME) * 100);
+    const projectedRatio = totalIncome > 0
+      ? Math.min(1, savingsRatio + monthlySave / totalIncome)
+      : savingsRatio;
+    const newSavingsRatioPercent = Math.round(projectedRatio * 100);
     const habitIncrease = Math.max(2, Math.min(12, Math.round(monthlySave / 120)));
     return {
       monthlySave,
       newSavingsRatioPercent,
       habitIncrease,
     };
-  }, [cancelTarget, savingsRatio]);
+  }, [cancelTarget, savingsRatio, totalIncome]);
 
   const subscriptionTrend = useMemo(() => {
     const monthlyMap = new Map<string, number>();
