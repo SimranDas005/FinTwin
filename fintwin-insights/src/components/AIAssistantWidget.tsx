@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { Bot, MessageCircle, Send, Sparkles, X } from 'lucide-react';
-import { DashboardOverviewPayload } from '@/services/api';
+import { aiService, DashboardOverviewPayload } from '@/services/api';
 
 type ChatMessage = {
   id: number;
@@ -238,13 +238,15 @@ const AIAssistantWidget = ({ overview, loading, openSignal }: AIAssistantWidgetP
       content: 'Hi, I am your AI Financial Coach. Ask how to increase your score, whether to cancel Netflix, or why your credit score is low.',
     },
   ]);
+  const [isThinking, setIsThinking] = useState(false);
   const bottomRef = useRef<HTMLDivElement | null>(null);
+  const nextMessageIdRef = useRef(2);
 
   useEffect(() => {
     if (isOpen) {
       bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [messages, isOpen]);
+  }, [messages, isThinking, isOpen]);
 
   useEffect(() => {
     if (openSignal && openSignal > 0) {
@@ -252,29 +254,43 @@ const AIAssistantWidget = ({ overview, loading, openSignal }: AIAssistantWidgetP
     }
   }, [openSignal]);
 
-  const sendQuestion = (question: string) => {
+  const sendQuestion = async (question: string) => {
     const trimmedQuestion = question.trim();
-    if (!trimmedQuestion) return;
+    if (!trimmedQuestion || isThinking) return;
 
-    setMessages((prev) => {
-      const userMessage: ChatMessage = { id: prev.length + 1, role: 'user', content: trimmedQuestion };
-      const assistantMessage: ChatMessage = {
-        id: prev.length + 2,
-        role: 'assistant',
-        content: generateReply(trimmedQuestion, overview, loading),
-      };
-
-      return [...prev, userMessage, assistantMessage];
-    });
+    const userMessage: ChatMessage = {
+      id: nextMessageIdRef.current++,
+      role: 'user',
+      content: trimmedQuestion,
+    };
+    setMessages((prev) => [...prev, userMessage]);
     setInput('');
+    setIsThinking(true);
+
+    let reply: string;
+    try {
+      const response = await aiService.chat(trimmedQuestion);
+      reply = response.data.data?.reply?.trim() || generateReply(trimmedQuestion, overview, loading);
+    } catch {
+      // Backend AI unavailable or not configured — keep the built-in rule-based coach working.
+      reply = generateReply(trimmedQuestion, overview, loading);
+    }
+
+    const assistantMessage: ChatMessage = {
+      id: nextMessageIdRef.current++,
+      role: 'assistant',
+      content: reply,
+    };
+    setMessages((prev) => [...prev, assistantMessage]);
+    setIsThinking(false);
   };
 
   const onSend = (event: FormEvent) => {
     event.preventDefault();
     const question = input.trim();
-    if (!question) return;
+    if (!question || isThinking) return;
 
-    sendQuestion(question);
+    void sendQuestion(question);
   };
 
   return (
@@ -309,8 +325,9 @@ const AIAssistantWidget = ({ overview, loading, openSignal }: AIAssistantWidgetP
                 <button
                   key={question}
                   type="button"
-                  onClick={() => sendQuestion(question)}
-                  className="rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-[11px] font-medium text-foreground transition-colors hover:bg-primary/10"
+                  onClick={() => void sendQuestion(question)}
+                  disabled={isThinking}
+                  className="rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-[11px] font-medium text-foreground transition-colors hover:bg-primary/10 disabled:opacity-50"
                 >
                   {question}
                 </button>
@@ -333,6 +350,14 @@ const AIAssistantWidget = ({ overview, loading, openSignal }: AIAssistantWidgetP
                 </div>
               </div>
             ))}
+
+            {isThinking && (
+              <div className="flex justify-start">
+                <div className="max-w-[86%] rounded-2xl rounded-bl-sm border border-border/70 bg-card px-3 py-2 text-sm text-muted-foreground">
+                  Thinking...
+                </div>
+              </div>
+            )}
             <div ref={bottomRef} />
           </div>
 
@@ -342,13 +367,15 @@ const AIAssistantWidget = ({ overview, loading, openSignal }: AIAssistantWidgetP
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
                 placeholder="Ask about your score, Netflix, or credit profile..."
-                className="flex-1 bg-transparent outline-none text-sm text-foreground placeholder:text-muted-foreground"
+                disabled={isThinking}
+                className="flex-1 bg-transparent outline-none text-sm text-foreground placeholder:text-muted-foreground disabled:opacity-60"
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1 rounded-lg bg-primary text-primary-foreground px-3 py-1.5 text-xs font-semibold hover:opacity-90 transition-opacity"
+                disabled={isThinking}
+                className="inline-flex items-center gap-1 rounded-lg bg-primary text-primary-foreground px-3 py-1.5 text-xs font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
               >
-                <Send className="w-3.5 h-3.5" /> Send
+                <Send className="w-3.5 h-3.5" /> {isThinking ? '...' : 'Send'}
               </button>
             </div>
           </form>

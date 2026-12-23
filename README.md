@@ -57,6 +57,12 @@ The frontend runs on `http://localhost:5173`.
 - Backend API base: `http://localhost:8080/api`
 - Frontend proxies API requests to the backend during development
 - H2 console is enabled at `http://localhost:8080/h2-console`
+- AI assistant: `POST /api/ai/chat` calls an OpenAI-compatible Chat Completions API. Configure:
+  - `OPENAI_API_KEY` (required to enable LLM replies)
+  - `OPENAI_MODEL` (optional, defaults to `gpt-4o-mini`)
+  - `OPENAI_BASE_URL` (optional, defaults to `https://api.openai.com/v1`)
+  - `OPENAI_TIMEOUT_SECONDS` (optional, defaults to `20`)
+  If `OPENAI_API_KEY` is not set, the chat widget automatically falls back to its built-in rule-based replies.
 
 ## Core User Flow
 
@@ -145,6 +151,7 @@ Common endpoints exposed by the backend include:
 - `GET /api/analytics/habit-score`
 - `GET /api/analytics/credit-score`
 - `GET /api/dashboard/overview`
+- `POST /api/ai/chat` (authenticated LLM-backed financial assistant)
 
 ## Troubleshooting
 

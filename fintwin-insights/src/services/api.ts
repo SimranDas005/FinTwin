@@ -61,6 +61,11 @@ export interface SubscriptionPayload {
   active: boolean;
 }
 
+export interface AiChatPayload {
+  reply: string;
+  model: string;
+}
+
 const api = axios.create({
   baseURL: apiBaseUrl,
   headers: { 'Content-Type': 'application/json' },
@@ -98,6 +103,10 @@ export const analyticsService = {
 
 export const emailReportService = {
   sendFinancialReport: () => api.post<ApiResponse<string>>('/email/send-report'),
+};
+
+export const aiService = {
+  chat: (question: string) => api.post<ApiResponse<AiChatPayload>>('/ai/chat', { question }),
 };
 
 export default api;
