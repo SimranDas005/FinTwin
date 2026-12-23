@@ -62,7 +62,7 @@ The frontend runs on `http://localhost:5173`.
   - `OPENAI_MODEL` (optional, defaults to `gpt-4o-mini`)
   - `OPENAI_BASE_URL` (optional, defaults to `https://api.openai.com/v1`)
   - `OPENAI_TIMEOUT_SECONDS` (optional, defaults to `20`)
-  If `OPENAI_API_KEY` is not set, the chat widget automatically falls back to its built-in rule-based replies.
+  If `OPENAI_API_KEY` is not set, the chat widget automatically falls back to its built-in rule-based replies. If the configured provider returns an error (for example HTTP 429 rate limiting), the backend answers with a data-grounded fallback computed from the user's stored transactions and dashboard totals.
 
 ## Core User Flow
 
