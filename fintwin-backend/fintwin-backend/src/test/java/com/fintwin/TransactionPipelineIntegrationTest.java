@@ -105,7 +105,8 @@ class TransactionPipelineIntegrationTest {
         assertDecimal("39060", overview.path("totalExpenses"));
         assertDecimal("39060", overview.path("monthlySpending"));
         assertDecimal("10640", overview.path("savings"));
-        assertDecimal("798", overview.path("subscriptionWaste"));
+        assertDecimal("798", overview.path("totalSubscriptionSpending"));
+        assertDecimal("0", overview.path("subscriptionWaste"));
         assertEquals(30, overview.path("transactionCount").asInt());
         assertEquals("0.2141", overview.path("savingsRatio").decimalValue().toPlainString());
 
@@ -150,7 +151,31 @@ class TransactionPipelineIntegrationTest {
         assertDecimal("49700", overviewAfterDuplicate.path("totalIncome"));
         assertDecimal("39060", overviewAfterDuplicate.path("totalExpenses"));
         assertDecimal("10640", overviewAfterDuplicate.path("savings"));
-        assertDecimal("798", overviewAfterDuplicate.path("subscriptionWaste"));
+        assertDecimal("798", overviewAfterDuplicate.path("totalSubscriptionSpending"));
+        assertDecimal("0", overviewAfterDuplicate.path("subscriptionWaste"));
+    }
+
+    @Test
+    void duplicateSameMonthSubscriptionChargesBecomeConfirmedWasteNotTotalSpending() throws Exception {
+        String token = registerUser();
+        String csv = """
+                date,description,amount
+                2026-11-01,Monthly salary,50000.0
+                2026-11-04,Netflix subscription,-649.0
+                2026-11-05,Spotify subscription,-119.0
+                2026-11-20,Netflix subscription,-649.0
+                """;
+        MockMultipartFile file = new MockMultipartFile("file", "duplicate-subs.csv", "text/csv",
+                csv.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        mockMvc.perform(multipart("/api/transactions/upload")
+                        .file(file)
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk());
+
+        JsonNode overview = getData(get("/api/dashboard/overview"), token);
+        // Netflix averages 649/month and Spotify 119/month; the extra Netflix charge is confirmed waste.
+        assertDecimal("768", overview.path("totalSubscriptionSpending"));
+        assertDecimal("649", overview.path("subscriptionWaste"));
     }
 
     @Test
@@ -187,7 +212,8 @@ class TransactionPipelineIntegrationTest {
         assertDecimal("49700", overview.path("totalIncome"));
         assertDecimal("39060", overview.path("totalExpenses"));
         assertDecimal("10640", overview.path("savings"));
-        assertDecimal("798", overview.path("subscriptionWaste"));
+        assertDecimal("798", overview.path("totalSubscriptionSpending"));
+        assertDecimal("0", overview.path("subscriptionWaste"));
         assertEquals(30, overview.path("transactionCount").asInt());
         assertEquals(27, overview.path("spendingTrend").size());
         assertEquals(2, overview.path("subscriptions").size());

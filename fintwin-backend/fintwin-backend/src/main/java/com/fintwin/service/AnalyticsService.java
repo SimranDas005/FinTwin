@@ -77,12 +77,17 @@ public class AnalyticsService {
         BigDecimal totalIncome = sumAmounts(incomeTransactions);
         BigDecimal totalSpending = sumAmounts(spendingTransactions);
 
+        BigDecimal totalSubscriptionSpending =
+                subscriptionService.getTotalSubscriptionSpending(user.getId());
         BigDecimal subscriptionWaste = subscriptionService.getTotalSubscriptionWaste(user.getId());
 
         BigDecimal savingsRatio = computeSavingsRatio(totalIncome, totalSpending);
         BigDecimal spendingStability = computeSpendingStability(spendingTransactions);
 
-        int habitScore = computeHabitScore(savingsRatio, spendingStability, subscriptionWaste, totalSpending);
+        // Recurring subscription cost is a budget obligation; only duplicate
+        // same-month charges count as confirmed waste.
+        int habitScore = computeHabitScore(savingsRatio, spendingStability,
+                totalSubscriptionSpending, totalSpending);
         int creditScore = computeCreditScore(habitScore, savingsRatio, spendingTransactions.size(),
                 totalSpending, totalIncome);
 
@@ -93,6 +98,7 @@ public class AnalyticsService {
                 .user(user)
                 .financialHabitScore(habitScore)
                 .creditScore(creditScore)
+                .totalSubscriptionSpending(totalSubscriptionSpending)
                 .subscriptionWaste(subscriptionWaste)
                 .monthlySpending(totalSpending)
                 .totalIncome(totalIncome)
@@ -141,12 +147,13 @@ public class AnalyticsService {
      * Components:
      *  - Savings ratio:         40 points (the more you save, the better)
      *  - Spending stability:    30 points (consistent spending patterns are healthy)
-     *  - Subscription burden:   20 points (high subscription waste lowers score)
+     *  - Recurring subscription burden: 20 points (total subscription obligations
+     *                            relative to spending; this is burden, not waste)
      *  - Transaction activity:  10 points (regular transactions show financial activity)
      */
     private int computeHabitScore(BigDecimal savingsRatio,
                                    BigDecimal spendingStability,
-                                   BigDecimal subscriptionWaste,
+                                   BigDecimal totalSubscriptionSpending,
                                    BigDecimal totalSpending) {
         double savings = savingsRatio.doubleValue();        // 0.0–1.0
         double stability = spendingStability.doubleValue(); // 0.0–1.0
@@ -157,10 +164,11 @@ public class AnalyticsService {
         // Stability component: max 30 pts
         double stabilityScore = stability * 30.0;
 
-        // Subscription burden: max 20 pts (penalise high subscription waste ratio)
+        // Recurring subscription burden: max 20 pts (penalise high recurring
+        // obligations share, without assuming all subscriptions are wasteful)
         double subRatio = 0.0;
         if (totalSpending.compareTo(BigDecimal.ZERO) > 0) {
-            subRatio = subscriptionWaste.doubleValue() / totalSpending.doubleValue();
+            subRatio = totalSubscriptionSpending.doubleValue() / totalSpending.doubleValue();
         }
         double subScore = Math.max(0.0, (1.0 - subRatio * 3.0)) * 20.0;
 

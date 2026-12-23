@@ -4,7 +4,7 @@ interface Subscription {
   monthlyAmount: number;
   occurrenceCount: number;
   active: boolean;
-  usageLevel: 'Low' | 'Medium' | 'High';
+  usageLevel: 'Low' | 'Medium' | 'High' | 'Unconfirmed';
 }
 
 const serviceIcon = (name: string) => {
@@ -24,9 +24,10 @@ const SubscriptionTable = ({ subscriptions }: SubscriptionTableProps) => {
   const total = subscriptions.reduce((sum, s) => sum + Number(s.monthlyAmount || 0), 0);
   const yearly = total * 12;
 
-  const usageBadge = (level: 'Low' | 'Medium' | 'High') => {
+  const usageBadge = (level: 'Low' | 'Medium' | 'High' | 'Unconfirmed') => {
     if (level === 'Low') return 'bg-destructive/10 text-destructive border-destructive/20';
     if (level === 'Medium') return 'bg-warning/10 text-warning border-warning/20';
+    if (level === 'Unconfirmed') return 'bg-muted text-muted-foreground border-border';
     return 'bg-success/10 text-success border-success/20';
   };
 
@@ -36,7 +37,7 @@ const SubscriptionTable = ({ subscriptions }: SubscriptionTableProps) => {
         <thead>
           <tr className="border-b border-border">
             <th className="table-header text-left px-6 py-4">Service</th>
-            <th className="table-header text-center px-6 py-4">Usage Level</th>
+            <th className="table-header text-center px-6 py-4">Usage Signal</th>
             <th className="table-header text-center px-6 py-4">Status</th>
             <th className="table-header text-center px-6 py-4">Occurrences</th>
             <th className="table-header text-right px-6 py-4">Monthly Cost</th>

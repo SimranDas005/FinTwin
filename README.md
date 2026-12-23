@@ -62,7 +62,9 @@ The frontend runs on `http://localhost:5173`.
   - `OPENAI_MODEL` (optional, defaults to `gpt-4o-mini`)
   - `OPENAI_BASE_URL` (optional, defaults to `https://api.openai.com/v1`)
   - `OPENAI_TIMEOUT_SECONDS` (optional, defaults to `20`)
-  If `OPENAI_API_KEY` is not set, the chat widget automatically falls back to its built-in rule-based replies. If the configured provider returns an error (for example HTTP 429 rate limiting), the backend answers with a data-grounded fallback computed from the user's stored transactions and dashboard totals.
+  - `OPENAI_MAX_TOKENS` (optional, defaults to `1400`)
+  The AI prompt requires the model to answer every distinct question in a multi-part request and to include the full financial checklist (income, expenses, net savings, savings ratio, highest spending category with amount and percentage, subscription breakdown, and three personalized recommendations) when financial analysis is requested. If the configured provider returns an error (for example HTTP 429 rate limiting) or a truncated reply, the backend returns a complete data-grounded fallback computed from the user's actual stored transactions and dashboard totals. If `OPENAI_API_KEY` is not set, the chat widget uses its own built-in data-grounded fallback.
+- Subscription analytics separate **total subscription spending** (all detected recurring subscriptions) from **confirmed subscription waste** (extra duplicate charges for the same service in the same calendar month). Active recurring subscriptions are not automatically treated as waste because bank statements do not contain usage data.
 
 ## Core User Flow
 

@@ -43,10 +43,10 @@ const getSubscriptionTrend = (wasteRatioPercent: number): Trend => {
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
-const computeHabitScore = (savingsRatio: number, spendingStability: number, subscriptionWaste: number, totalSpending: number) => {
+const computeHabitScore = (savingsRatio: number, spendingStability: number, subscriptionSpending: number, totalSpending: number) => {
   const savingsScore = Math.min(savingsRatio * 1.5, 1) * 40;
   const stabilityScore = spendingStability * 30;
-  const subRatio = totalSpending > 0 ? subscriptionWaste / totalSpending : 0;
+  const subRatio = totalSpending > 0 ? subscriptionSpending / totalSpending : 0;
   const subScore = Math.max(0, 1 - subRatio * 3) * 20;
   return Math.round(clamp(savingsScore + stabilityScore + subScore + 10, 0, 100));
 };
@@ -124,9 +124,9 @@ const Insights = () => {
     const stabilityPercent = Math.round(Number(overview?.spendingStability ?? 0) * 100);
     const habit = Number(overview?.financialHabitScore ?? 0);
     const spending = Number(overview?.monthlySpending ?? 0);
-    const subWaste = Number(overview?.subscriptionWaste ?? 0);
+    const subscriptionSpending = Number(overview?.totalSubscriptionSpending ?? 0);
     const subscriptionHealth = spending > 0
-      ? Math.max(0, 100 - Math.round((subWaste / spending) * 100 * 2))
+      ? Math.max(0, 100 - Math.round((subscriptionSpending / spending) * 100 * 2))
       : 100;
 
     const weighted =
@@ -165,8 +165,9 @@ const Insights = () => {
     const savingsPercent = Math.round(Number(overview?.savingsRatio ?? 0) * 100);
     const stabilityPercent = Math.round(Number(overview?.spendingStability ?? 0) * 100);
     const spending = Number(overview?.monthlySpending ?? 0);
-    const subWaste = Number(overview?.subscriptionWaste ?? 0);
-    const wasteRatioPercent = spending > 0 ? Math.round((subWaste / spending) * 100) : 0;
+    const subscriptionSpending = Number(overview?.totalSubscriptionSpending ?? 0);
+    const subscriptionWaste = Number(overview?.subscriptionWaste ?? 0);
+    const spendingRatioPercent = spending > 0 ? Math.round((subscriptionSpending / spending) * 100) : 0;
     const creditScore = Number(overview?.creditScore ?? 0);
 
     return [
@@ -177,8 +178,8 @@ const Insights = () => {
       },
       {
         label: 'Subscriptions',
-        value: wasteRatioPercent > 12 ? 'High' : 'Controlled',
-        ok: wasteRatioPercent <= 12,
+        value: subscriptionWaste > 0 ? 'Duplicate charges' : spendingRatioPercent > 12 ? 'High' : 'Controlled',
+        ok: subscriptionWaste === 0 && spendingRatioPercent <= 12,
       },
       {
         label: 'Expenses',
@@ -216,16 +217,19 @@ const Insights = () => {
 
   const computeProjectedForState = (state: SimulatorState) => {
     const baselineSpending = Number(overview?.monthlySpending ?? 0);
-    const baselineWaste = Number(overview?.subscriptionWaste ?? 0);
+    const baselineSubscriptionSpending = Number(
+      overview?.totalSubscriptionSpending ??
+        subscriptions.reduce((sum, sub) => sum + Number(sub.monthlyAmount || 0), 0)
+    );
     const stability = Number(overview?.spendingStability ?? 0);
     const monthlyIncome = Number(overview?.totalIncome ?? 0);
 
     if (!subscriptions.length) {
       const savingsRatio = computeSavingsRatio(monthlyIncome, baselineSpending);
-      const habitScore = computeHabitScore(savingsRatio, stability, baselineWaste, baselineSpending);
+      const habitScore = computeHabitScore(savingsRatio, stability, baselineSubscriptionSpending, baselineSpending);
       return {
         monthlySavings: 0,
-        projectedWaste: baselineWaste,
+        projectedWaste: Number(overview?.subscriptionWaste ?? 0),
         projectedSpending: baselineSpending,
         projectedSavingsRatio: savingsRatio,
         projectedHabitScore: habitScore,
@@ -240,7 +244,7 @@ const Insights = () => {
       return sum + Number(sub.monthlyAmount || 0) * (1 - utilization);
     }, 0);
 
-    const monthlySavings = clamp(baselineWaste - projectedWaste, 0, baselineSpending);
+    const monthlySavings = clamp(baselineSubscriptionSpending - projectedWaste, 0, baselineSpending);
     const projectedSpending = Math.max(0, baselineSpending - monthlySavings);
     const projectedSavingsRatio = computeSavingsRatio(monthlyIncome, projectedSpending);
     const projectedHabitScore = computeHabitScore(projectedSavingsRatio, stability, projectedWaste, projectedSpending);
@@ -305,9 +309,10 @@ const Insights = () => {
     const savingsPercent = Math.round(Number(overview?.savingsRatio ?? 0) * 100);
     const stabilityPercent = Math.round(Number(overview?.spendingStability ?? 0) * 100);
     const monthlySpending = Number(overview?.monthlySpending ?? 0);
+    const subscriptionSpending = Number(overview?.totalSubscriptionSpending ?? 0);
     const subscriptionWaste = Number(overview?.subscriptionWaste ?? 0);
-    const wasteRatioPercent = monthlySpending > 0
-      ? Math.round((subscriptionWaste / monthlySpending) * 100)
+    const spendingRatioPercent = monthlySpending > 0
+      ? Math.round((subscriptionSpending / monthlySpending) * 100)
       : 0;
 
     return [
@@ -331,12 +336,12 @@ const Insights = () => {
       },
       {
         label: 'Subscription Pressure',
-        value: `${wasteRatioPercent}%`,
+        value: `${spendingRatioPercent}%`,
         description:
-          wasteRatioPercent <= 8
-            ? `Subscription waste is only ${wasteRatioPercent}% of monthly spending. This is efficient.`
-            : `Subscriptions consume ${wasteRatioPercent}% of monthly spending. Review recurring plans to optimize.`,
-        trend: getSubscriptionTrend(wasteRatioPercent),
+          subscriptionWaste > 0
+            ? `Total subscription spending is ${spendingRatioPercent}% of monthly spending; confirmed duplicate-charge waste is ${Math.round(subscriptionWaste).toLocaleString('en-IN')} INR/month. Resolve duplicate charges first and review each service's usage.`
+            : `Total subscription spending is ${spendingRatioPercent}% of monthly spending, with no duplicate same-month charges found. Recurring services are not automatically unnecessary—review each against actual usage.`,
+        trend: getSubscriptionTrend(spendingRatioPercent),
       },
     ];
   }, [overview]);
@@ -400,6 +405,7 @@ const Insights = () => {
 
         <FinancialAdvisorCard
           savingsRatio={Math.round(Number(overview?.savingsRatio ?? 0) * 100)}
+          subscriptionSpending={Number(overview?.totalSubscriptionSpending ?? 0)}
           subscriptionWaste={Number(overview?.subscriptionWaste ?? 0)}
           monthlySpending={Number(overview?.monthlySpending ?? 0)}
           financialHabitScore={Number(overview?.financialHabitScore ?? 0)}

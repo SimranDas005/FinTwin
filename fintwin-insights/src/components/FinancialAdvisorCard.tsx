@@ -7,6 +7,7 @@ import { SubscriptionPayload } from '@/services/api';
 
 interface FinancialAdvisorCardProps {
   savingsRatio: number;
+  subscriptionSpending: number;
   subscriptionWaste: number;
   monthlySpending: number;
   financialHabitScore: number;
@@ -50,6 +51,7 @@ const toneIcon: Record<AdvisorTone, LucideIcon> = {
 
 const FinancialAdvisorCard = ({
   savingsRatio,
+  subscriptionSpending,
   subscriptionWaste,
   monthlySpending,
   financialHabitScore,
@@ -89,21 +91,27 @@ const FinancialAdvisorCard = ({
       });
     }
 
-    if (subscriptionWaste > 500) {
+    const subscriptionShare = monthlySpending > 0
+      ? Math.round((subscriptionSpending / monthlySpending) * 100)
+      : 0;
+
+    if (subscriptionSpending > 500) {
       items.push({
-        tone: 'risk',
-        title: 'High Subscription Waste',
-        description: 'Subscription spending is elevated. Review and cancel low-value recurring services.',
+        tone: 'warning',
+        title: 'Elevated Recurring Subscription Spending',
+        description: `Total subscription spending is ${formatCurrency(subscriptionSpending)}/month (${subscriptionShare}% of your monthly spending). Review each service's cost against how much you use it; recurring subscriptions are not automatically waste.`,
         actions: [
           { label: 'View Subscriptions', route: '/subscriptions' },
           { label: 'Optimize Spending', route: '/insights' },
         ],
       });
-      const recoverable = Math.min(300, Math.round(subscriptionWaste * 0.4));
+    }
+
+    if (subscriptionWaste > 0) {
       items.push({
-        tone: 'improvement',
-        title: 'Quick Improvement Opportunity',
-        description: `Reducing subscriptions by about ${formatCurrency(recoverable)}/month could improve your savings trajectory.`,
+        tone: 'risk',
+        title: 'Confirmed Duplicate Subscription Charges',
+        description: `Your stored records show ${formatCurrency(subscriptionWaste)}/month in duplicate same-month subscription charges. Resolve those duplicate charges first.`,
         actions: [{ label: 'View Subscriptions', route: '/subscriptions' }],
       });
     }
@@ -157,7 +165,7 @@ const FinancialAdvisorCard = ({
     }
 
     return items.slice(0, 4);
-  }, [creditScore, financialHabitScore, monthlySpending, previousSpending, savingsRatio, subscriptionWaste]);
+  }, [creditScore, financialHabitScore, monthlySpending, previousSpending, savingsRatio, subscriptionSpending, subscriptionWaste]);
 
   const potentialSavings = useMemo(() => {
     const contributors = [...subscriptions]
@@ -236,12 +244,13 @@ const FinancialAdvisorCard = ({
       </div>
 
       <div className="rounded-xl border border-success/30 bg-success/10 p-4 mt-4">
-        <p className="text-xs uppercase tracking-wide text-success font-semibold">Potential Savings Opportunity</p>
+        <p className="text-xs uppercase tracking-wide text-success font-semibold">Optional Savings if You Cancel/Downgrade</p>
         <p className="text-2xl font-bold text-foreground mt-1">{formatCurrency(potentialSavings.monthly)}</p>
-        <p className="text-xs text-muted-foreground">Estimated yearly saving: {formatCurrency(potentialSavings.yearly)}</p>
+        <p className="text-xs text-muted-foreground">Yearly amount for the three largest subscriptions: {formatCurrency(potentialSavings.yearly)}</p>
+        <p className="text-xs text-muted-foreground mt-1">Recurring services are not automatically waste; decide based on actual usage.</p>
 
         <div className="mt-3">
-          <p className="text-xs font-medium text-foreground mb-1">By cancelling or downgrading:</p>
+          <p className="text-xs font-medium text-foreground mb-1">Largest recurring services:</p>
           {potentialSavings.contributors.length === 0 ? (
             <p className="text-xs text-muted-foreground">No subscription contributors detected yet.</p>
           ) : (

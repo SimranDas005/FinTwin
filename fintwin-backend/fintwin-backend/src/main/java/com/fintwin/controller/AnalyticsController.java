@@ -71,6 +71,7 @@ public class AnalyticsController {
                 "rating", analyticsService.getHabitScoreRating(result.getFinancialHabitScore()),
                 "savingsRatio", result.getSavingsRatio(),
                 "spendingStability", result.getSpendingStability(),
+                "totalSubscriptionSpending", result.getTotalSubscriptionSpending(),
                 "subscriptionWaste", result.getSubscriptionWaste()
         );
 

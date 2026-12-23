@@ -133,21 +133,21 @@ const Dashboard = () => {
   const transactionCount = Number(overview?.transactionCount ?? 0);
   const savingsRatioPercent = Math.round(Number(overview?.savingsRatio || 0) * 100);
   const stabilityPercent = Math.round(Number(overview?.spendingStability || 0) * 100);
-  const subscriptionWaste = Number(overview?.subscriptionWaste || 0);
   const subscriptionSpending = useMemo(
     () => (overview?.subscriptions || []).reduce((sum, sub) => sum + Number(sub.monthlyAmount || 0), 0),
     [overview]
   );
+  const totalSubscriptionSpending = Number(overview?.totalSubscriptionSpending ?? subscriptionSpending);
 
   const healthScore = useMemo(() => {
-    const subscriptionHealth = totalSpending > 0 ? Math.max(0, 100 - ((subscriptionWaste / totalSpending) * 100 * 2)) : 100;
+    const subscriptionHealth = totalSpending > 0 ? Math.max(0, 100 - ((totalSubscriptionSpending / totalSpending) * 100 * 2)) : 100;
     const weighted =
       Number(overview?.financialHabitScore || 0) * 0.42 +
       savingsRatioPercent * 0.25 +
       stabilityPercent * 0.18 +
       subscriptionHealth * 0.15;
     return Math.round(Math.max(0, Math.min(100, weighted)));
-  }, [overview, savingsRatioPercent, stabilityPercent, subscriptionWaste, totalSpending]);
+  }, [overview, savingsRatioPercent, stabilityPercent, totalSubscriptionSpending, totalSpending]);
 
   const healthRecommendation = healthScore >= 70
     ? 'Healthy momentum. Maintain savings discipline and keep recurring costs optimized.'
@@ -188,7 +188,7 @@ const Dashboard = () => {
     },
     {
       label: 'Subscription Burden',
-      value: totalSpending > 0 ? Math.round((subscriptionWaste / totalSpending) * 100) : 0,
+      value: totalSpending > 0 ? Math.round((totalSubscriptionSpending / totalSpending) * 100) : 0,
       target: 12,
       targetLabel: 'Target <12%',
       inverse: true,
@@ -475,7 +475,7 @@ const Dashboard = () => {
           </div>
           <div className="rounded-xl bg-background border border-border/70 px-3 py-3">
             <p className="text-xs text-muted-foreground">Subscription Spending</p>
-            <p className="text-lg font-bold text-foreground mt-1">{formatCurrency(subscriptionSpending)}</p>
+            <p className="text-lg font-bold text-foreground mt-1">{formatCurrency(totalSubscriptionSpending)}</p>
           </div>
           <div className="rounded-xl bg-background border border-border/70 px-3 py-3">
             <p className="text-xs text-muted-foreground">Top Category</p>

@@ -52,7 +52,8 @@ public class FinancialReportService {
                 "Total Expenses: %s%n" +
                 "Net Savings: %s%n" +
                 "Savings Ratio: %s%%%n" +
-                "Subscription Spending: %s%n" +
+                "Total Subscription Spending: %s/month%n" +
+                "Confirmed Subscription Waste: %s/month (duplicate same-month charges only)%n" +
                 "Top Spending Category: %s%n%n" +
                 "Recommendation:%n" +
                 "%s%n%n" +
@@ -65,6 +66,7 @@ public class FinancialReportService {
                 formatCurrency(overview.getSavings()),
                 formatPercentage(overview.getSavingsRatio()),
                 formatCurrency(getSubscriptionSpending(overview)),
+                formatCurrency(overview.getSubscriptionWaste()),
                 topCategory,
                 recommendation
         );
@@ -90,23 +92,18 @@ public class FinancialReportService {
     }
 
     private String buildRecommendation(DashboardOverviewDTO overview) {
-        if (overview.getSubscriptions() != null && !overview.getSubscriptions().isEmpty()) {
-            SubscriptionDTO topSubscription = overview.getSubscriptions().stream()
-                    .max(Comparator.comparing(SubscriptionDTO::getMonthlyAmount))
-                    .orElse(null);
-
-            if (topSubscription != null) {
-                return String.format("Cancel %s to save %s/month and improve your financial health score.",
-                        topSubscription.getServiceName(),
-                        formatCurrency(topSubscription.getMonthlyAmount()));
-            }
+        if (overview.getSubscriptionWaste() != null
+                && overview.getSubscriptionWaste().compareTo(BigDecimal.ZERO) > 0) {
+            return String.format(
+                    "Review duplicate subscription charges totaling %s/month and keep only the services you actively use.",
+                    formatCurrency(overview.getSubscriptionWaste()));
         }
 
         if (overview.getSavingsRatio() != null && overview.getSavingsRatio().compareTo(new BigDecimal("0.20")) < 0) {
-            return "Increase savings above 20% of your actual monthly income to strengthen both habit and credit scores.";
+            return "Increase savings above 20% of your actual income by trimming your largest flexible spending category.";
         }
 
-        return "Maintain your current savings discipline and keep your largest spending category under control.";
+        return "Protect your current savings ratio, review each subscription against actual usage, and keep flexible category spending steady.";
     }
 
     private String formatPercentage(BigDecimal ratio) {

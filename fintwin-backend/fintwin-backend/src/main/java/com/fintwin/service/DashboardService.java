@@ -92,6 +92,7 @@ public class DashboardService {
         return DashboardOverviewDTO.builder()
                 .financialHabitScore(analytics.getFinancialHabitScore())
                 .creditScore(analytics.getCreditScore())
+                .totalSubscriptionSpending(analytics.getTotalSubscriptionSpending())
                 .subscriptionWaste(analytics.getSubscriptionWaste())
                 .monthlySpending(totalExpenses)
                 .totalIncome(totalIncome)

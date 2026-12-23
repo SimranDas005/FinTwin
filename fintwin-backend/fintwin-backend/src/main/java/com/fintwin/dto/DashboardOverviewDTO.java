@@ -20,6 +20,7 @@ public class DashboardOverviewDTO {
 
     private int financialHabitScore;
     private int creditScore;
+    private BigDecimal totalSubscriptionSpending;
     private BigDecimal subscriptionWaste;
     private BigDecimal monthlySpending;
     private BigDecimal totalIncome;

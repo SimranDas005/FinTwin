@@ -36,7 +36,15 @@ public class AnalyticsResult {
     @Column(nullable = false)
     private int creditScore;
 
-    /** Total monthly subscription cost */
+    /** Total monthly cost of all detected active subscriptions */
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal totalSubscriptionSpending;
+
+    /**
+     * Confirmed monthly subscription waste: extra duplicate charges for the same
+     * service in the same calendar month. Usage cannot be inferred from a bank
+     * statement, so subscriptions are not automatically treated as waste.
+     */
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal subscriptionWaste;
 

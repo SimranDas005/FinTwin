@@ -44,6 +44,7 @@ export type TransactionPayload = DashboardTransaction;
 export interface DashboardOverviewPayload {
   financialHabitScore: number;
   creditScore: number;
+  totalSubscriptionSpending: number;
   subscriptionWaste: number;
   monthlySpending: number;
   totalIncome: number;

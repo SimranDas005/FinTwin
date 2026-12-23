@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.YearMonth;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -108,11 +109,60 @@ public class SubscriptionService {
     }
 
     /**
-     * Get total monthly subscription waste for a user.
+     * Total recurring subscription spending per month for a user. This is the
+     * total cost of detected active subscriptions, not all of which is waste.
      */
-    public BigDecimal getTotalSubscriptionWaste(Long userId) {
+    public BigDecimal getTotalSubscriptionSpending(Long userId) {
         BigDecimal total = subscriptionRepository.sumMonthlyAmountByUserId(userId);
         return total != null ? total : BigDecimal.ZERO;
+    }
+
+    /**
+     * Confirmed subscription waste per month: only extra charges for the same
+     * service within the same calendar month (duplicate/repeated billing) are
+     * counted. A bank statement does not contain usage/engagement data, so
+     * active recurring subscriptions are never automatically classified as waste.
+     */
+    public BigDecimal getTotalSubscriptionWaste(Long userId) {
+        List<Transaction> subscriptionTransactions =
+                transactionRepository.findByUserIdAndIsSubscriptionTrue(userId);
+        if (subscriptionTransactions == null || subscriptionTransactions.isEmpty()) {
+            return BigDecimal.ZERO;
+        }
+
+        Map<String, Map<YearMonth, List<Transaction>>> chargesByServiceAndMonth = new LinkedHashMap<>();
+        for (Transaction transaction : subscriptionTransactions) {
+            if (transaction.getTransactionDate() == null || transaction.getAmount() == null) continue;
+            String serviceName = categorizationUtil.getSubscriptionServiceName(transaction.getDescription());
+            if (serviceName == null) {
+                serviceName = categorizationUtil.normalize(transaction.getDescription());
+            }
+            chargesByServiceAndMonth
+                    .computeIfAbsent(serviceName, key -> new LinkedHashMap<>())
+                    .computeIfAbsent(YearMonth.from(transaction.getTransactionDate()), key -> new ArrayList<>())
+                    .add(transaction);
+        }
+
+        BigDecimal waste = BigDecimal.ZERO;
+        for (Map<YearMonth, List<Transaction>> monthlyCharges : chargesByServiceAndMonth.values()) {
+            for (List<Transaction> charges : monthlyCharges.values()) {
+                if (charges.size() < 2) continue;
+
+                BigDecimal largest = BigDecimal.ZERO;
+                BigDecimal total = BigDecimal.ZERO;
+                for (Transaction charge : charges) {
+                    BigDecimal amount = charge.getAmount().abs();
+                    total = total.add(amount);
+                    if (amount.compareTo(largest) > 0) {
+                        largest = amount;
+                    }
+                }
+                // Keep one expected charge for the service in that month; extra
+                // charges within the same month are confirmed duplicate billing.
+                waste = waste.add(total.subtract(largest));
+            }
+        }
+        return waste.setScale(2, RoundingMode.HALF_UP);
     }
 
     public SubscriptionDTO toDTO(Subscription s) {

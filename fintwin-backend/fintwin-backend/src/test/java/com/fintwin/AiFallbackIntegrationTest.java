@@ -18,6 +18,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.UUID;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -71,12 +73,44 @@ class AiFallbackIntegrationTest {
         assertTrue(summary.contains("₹10,640"), summary);
         assertTrue(summary.contains("Rent ₹12,000"), summary);
         assertTrue(summary.contains("Food & Dining ₹3,220"), summary);
+        assertTrue(summary.contains("Total subscription spending is ₹798/month"), summary);
+        assertTrue(summary.contains("Actual confirmed subscription waste is ₹0/month"), summary);
+        assertTrue(summary.contains("Netflix ₹649/month"), summary);
+        assertTrue(summary.contains("YouTube Premium ₹149/month"), summary);
 
         JsonNode merchantReply = ask(token, "How much did I spend on BigBasket?");
         String merchant = merchantReply.path("reply").asText();
         assertTrue(merchant.contains("2026-11-02"), merchant);
         assertTrue(merchant.contains("BigBasket groceries"), merchant);
         assertTrue(merchant.contains("₹1,850"), merchant);
+
+        // A single message containing many financial questions must answer every item.
+        String multiQuestion = """
+                Give me a complete financial analysis: what are my total income, total expenses,
+                net savings, and savings ratio? What is my highest spending category with its
+                amount and percentage? Break down my subscriptions, distinguish total
+                subscription spending from actual subscription waste, and give me three
+                personalized saving recommendations. Also, should I cancel Netflix?
+                """;
+        JsonNode multiReply = ask(token, multiQuestion);
+        String multi = multiReply.path("reply").asText();
+        assertEquals("fintwin-fallback", multiReply.path("model").asText());
+        assertTrue(multi.contains("Total income: ₹49,700"), multi);
+        assertTrue(multi.contains("Total expenses: ₹39,060"), multi);
+        assertTrue(multi.contains("Net savings: ₹10,640"), multi);
+        assertTrue(multi.contains("Savings ratio: 21%"), multi);
+        assertTrue(multi.contains("Highest spending category: Rent ₹12,000 (31% of total expenses)"), multi);
+        assertTrue(multi.contains("Total subscription spending is ₹798/month"), multi);
+        assertTrue(multi.contains("Actual confirmed subscription waste is ₹0/month"), multi);
+        assertTrue(multi.contains("Netflix ₹649/month"), multi);
+        assertTrue(multi.contains("YouTube Premium ₹149/month"), multi);
+        assertTrue(multi.contains("not automatically unnecessary"), multi);
+        assertTrue(multi.contains("Three personalized saving recommendations"), multi);
+        assertTrue(multi.contains("1. "), multi);
+        assertTrue(multi.contains("2. "), multi);
+        assertTrue(multi.contains("3. "), multi);
+        assertTrue(multi.contains("Netflix is in your stored subscriptions at ₹649/month"), multi);
+        assertFalse(multi.contains("ASSUMED_MONTHLY_INCOME"), multi);
     }
 
     private JsonNode ask(String token, String question) throws Exception {

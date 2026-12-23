@@ -16,9 +16,10 @@ const subscriptionGroup = (service: string) => {
   return 'Other';
 };
 
-const usageFromOccurrences = (count: number): 'Low' | 'Medium' | 'High' => {
-  if (count <= 2) return 'Low';
-  if (count === 3) return 'Medium';
+const usageFromOccurrences = (count: number): 'Low' | 'Medium' | 'High' | 'Unconfirmed' => {
+  if (count <= 0) return 'Low';
+  if (count === 1) return 'Unconfirmed';
+  if (count <= 3) return 'Medium';
   return 'High';
 };
 
@@ -38,6 +39,7 @@ const Subscriptions = () => {
   const [totalIncome, setTotalIncome] = useState(0);
   const [savingsRatio, setSavingsRatio] = useState(0);
   const [financialHabitScore, setFinancialHabitScore] = useState(0);
+  const [confirmedWaste, setConfirmedWaste] = useState(0);
   const [selectedCancelId, setSelectedCancelId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -56,6 +58,7 @@ const Subscriptions = () => {
       setTotalIncome(Number(dashboardResp.data.data?.totalIncome || 0));
       setSavingsRatio(Number(dashboardResp.data.data?.savingsRatio || 0));
       setFinancialHabitScore(Number(dashboardResp.data.data?.financialHabitScore || 0));
+      setConfirmedWaste(Number(dashboardResp.data.data?.subscriptionWaste || 0));
     } catch (error: any) {
       const message = error?.response?.data?.message || 'Failed to load subscriptions.';
       toast.error(message);
@@ -99,7 +102,7 @@ const Subscriptions = () => {
     [subscriptions]
   );
 
-  const wasteRatioPercent = monthlySpending > 0 ? (potentialSavings / monthlySpending) * 100 : 0;
+  const wasteRatioPercent = monthlySpending > 0 ? (confirmedWaste / monthlySpending) * 100 : 0;
   const subscriptionWasteScore = Math.max(0, Math.min(100, Math.round(100 - wasteRatioPercent * 2.2)));
 
   const subscriptionSpendRatioPercent = monthlySpending > 0 ? (totalMonthlyCost / monthlySpending) * 100 : 0;
@@ -190,7 +193,7 @@ const Subscriptions = () => {
     };
   }, [transactions, subscriptions]);
 
-  const lowUsageHighlight = lowUsageSubscriptions.find((s) => s.serviceName.toLowerCase().includes('netflix')) || lowUsageSubscriptions[0] || null;
+  const inactiveHighlight = inactiveSubscriptions[0] || null;
 
   const biggestWaste = useMemo(() => {
     if (!subscriptions.length) return null;
@@ -201,22 +204,18 @@ const Subscriptions = () => {
     if (!subscriptions.length) {
       return {
         headline: 'No subscriptions detected yet.',
-        detail: 'Upload a richer transaction history to unlock smarter subscription optimization recommendations.',
-      };
-    }
-
-    if (cancelTarget && cancelImpact) {
-      return {
-        headline: `You spend ₹${Math.round(totalMonthlyCost).toLocaleString('en-IN')}/month on subscriptions.`,
-        detail: `Cancelling ${cancelTarget.serviceName} alone could improve Financial Habit Score by +${cancelImpact.habitIncrease} and increase Savings Ratio to ${cancelImpact.newSavingsRatioPercent}%.`,
+        detail: 'Upload a richer transaction history to unlock subscription analysis grounded in your actual records.',
       };
     }
 
     return {
-      headline: `Your subscription efficiency is ${subscriptionWasteScore}/100.`,
-      detail: 'Focus on low-usage subscriptions first to improve savings without impacting important services.',
+      headline: `Total subscription spending is ₹${Math.round(totalMonthlyCost).toLocaleString('en-IN')}/month.`,
+      detail:
+        confirmedWaste > 0
+          ? `Your stored records show ₹${Math.round(confirmedWaste).toLocaleString('en-IN')}/month in confirmed duplicate same-month subscription charges. Resolve those duplicate charges first, and review each service's actual usage before cancelling anything.`
+          : `Confirmed duplicate-charge subscription waste is ₹0/month. Recurring subscriptions are not automatically unnecessary expenses—bank data does not show usage, so review each service against how much you use it before cancelling or keeping it.`,
     };
-  }, [subscriptions, cancelTarget, cancelImpact, totalMonthlyCost, subscriptionWasteScore]);
+  }, [subscriptions.length, confirmedWaste, totalMonthlyCost]);
 
   return (
     <DashboardLayout>
@@ -242,7 +241,10 @@ const Subscriptions = () => {
             {loading ? 'Loading...' : `${subscriptions.length} subscriptions detected`}
           </span>
           <span className="inline-flex items-center rounded-full bg-card/80 px-3 py-1.5 text-xs font-semibold text-foreground border border-border/70">
-            Potential savings: ₹{Math.round(potentialSavings)}/month
+            Total subscription spending: ₹{Math.round(totalMonthlyCost).toLocaleString('en-IN')}/month
+          </span>
+          <span className="inline-flex items-center rounded-full bg-card/80 px-3 py-1.5 text-xs font-semibold text-foreground border border-border/70">
+            Confirmed subscription waste: ₹{Math.round(confirmedWaste).toLocaleString('en-IN')}/month
           </span>
           <span className="inline-flex items-center rounded-full bg-card/80 px-3 py-1.5 text-xs font-semibold text-foreground border border-border/70">
             ₹{Math.round(yearlyTotal).toLocaleString('en-IN')}/year
@@ -285,18 +287,22 @@ const Subscriptions = () => {
         <div className="chart-card">
           <h3 className="text-sm font-semibold text-foreground">Subscription Efficiency Score</h3>
           <p className="text-3xl font-bold text-foreground mt-2">{subscriptionWasteScore} / 100</p>
-          <p className="text-sm text-muted-foreground mt-1">{subscriptionWasteScore >= 75 ? 'Low waste detected' : subscriptionWasteScore >= 50 ? 'Moderate waste detected' : 'High waste detected'}</p>
+          <p className="text-sm text-muted-foreground mt-1">
+            {confirmedWaste > 0
+              ? 'Confirmed duplicate-charge waste detected'
+              : 'No duplicate-charge waste detected in stored records'}
+          </p>
         </div>
 
-        {lowUsageHighlight && (
+        {inactiveHighlight && (
           <div className="rounded-2xl border border-warning/30 bg-warning/10 p-4">
-            <p className="text-sm font-semibold text-warning">⚠ {lowUsageHighlight.serviceName} detected but low usage</p>
-            <p className="text-sm text-foreground mt-1">Potential saving: ₹{Math.round(Number(lowUsageHighlight.monthlyAmount || 0))}/month</p>
+            <p className="text-sm font-semibold text-warning">⚠ {inactiveHighlight.serviceName} is marked inactive</p>
+            <p className="text-sm text-foreground mt-1">Potential saving: ₹{Math.round(Number(inactiveHighlight.monthlyAmount || 0)).toLocaleString('en-IN')}/month</p>
             <button
-              onClick={() => setSelectedCancelId(lowUsageHighlight.id)}
+              onClick={() => setSelectedCancelId(inactiveHighlight.id)}
               className="mt-3 rounded-md border border-warning/30 bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-accent"
             >
-              Cancel Suggestion
+              Review in Simulator
             </button>
           </div>
         )}
